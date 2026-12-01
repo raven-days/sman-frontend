@@ -18,7 +18,7 @@ import ondelPria from "../assets/betawi/ondel-ondel-pria.webp";
 import ondelWanita from "../assets/betawi/ondel-ondel-wanita.webp";
 import gigiBalangAtas from "../assets/betawi/gigi-balang-strip-atas.webp";
 import gigiBalangBawah from "../assets/betawi/gigi-balang-strip-bawah.webp";
-
+import { TIM } from "../data/tim";
 
 
 const quick = [
@@ -79,20 +79,20 @@ export default function Footer() {
 
   const hakCipta = (
     <>
-      <span>
-        © 2026 SMA Negeri 104 Jakarta. Hak cipta dilindungi.
+      <span>© 2026 SMA Negeri 104 Jakarta. Hak cipta dilindungi.</span>
+
+      <span className="text-[11px] text-white/60">
+        Dikembangkan oleh{" "}
+        <Link to="/tim-pengembang" className={tautan}>
+          {TIM.nama}
+        </Link>
       </span>
 
       {k.media_sosial?.length > 0 && (
         <ul className="flex flex-wrap justify-center gap-x-4">
           {k.media_sosial.map((m) => (
             <li key={m.url}>
-              <a
-                href={m.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={tautan}
-              >
+              <a href={m.url} target="_blank" rel="noopener noreferrer" className={tautan}>
                 {m.nama}
               </a>
             </li>

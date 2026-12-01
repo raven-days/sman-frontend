@@ -12,6 +12,7 @@ import AsetSekolah from "./pages/AsetSekolah";
 import Kepegawaian from "./pages/Kepegawaian";
 import AdministrasiPersuratan from "./pages/AdministrasiPersuratan";
 import Kontak from "./pages/Kontak";
+import TimPengembang from "./pages/TimPengembang";
 import Ajukan from "./pages/Ajukan";
 import Akun from "./pages/Akun";
 import PengajuanList from "./pages/PengajuanList";
@@ -98,6 +99,7 @@ export default function App() {
             <Route path="/pengumuman" element={<Pengumuman />} />
             <Route path="/pengumuman/:id" element={<PengumumanDetail />} />
             <Route path="/kontak" element={<Kontak />} />
+            <Route path="/tim-pengembang" element={<TimPengembang />} />
             <Route path="/ajukan" element={<Ajukan />} />
 
 

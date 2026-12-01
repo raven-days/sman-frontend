@@ -107,14 +107,14 @@ export const ROLES = [
 // Menunggu konfirmasi sekolah.
 export const ACCESS = {
   siswa: {
-    anggaran: null,
+    anggaran: "Dokumen anggaran dan peraturan pengelolaan dana",
     aset: "Informasi sekolah dan denah",
     kepegawaian: "Lihat daftar guru dan tenaga kependidikan",
     "administrasi-persuratan": "Ajukan layanan dan pantau status",
     "kebersihan-keamanan": "Lihat dokumentasi kondisi fasilitas",
   },
   guru: {
-    anggaran: null,
+    anggaran: "Dokumen anggaran dan peraturan pengelolaan dana",
     aset: "Informasi sekolah dan denah",
     kepegawaian: "Lihat daftar guru dan tenaga kependidikan",
     "administrasi-persuratan": "Ajukan layanan dan pantau status",
