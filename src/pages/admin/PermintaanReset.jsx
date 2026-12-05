@@ -80,7 +80,7 @@ export default function PermintaanReset() {
             type="button"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${tab === t.id ? "bg-white text-primary shadow-sm" : "text-slate-500 hover:text-navy"}`}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${tab === t.id ? "bg-white text-primary shadow-sm" : "text-slate-600 hover:text-navy"}`}
           >
             {t.label} <span className="ml-1 text-xs opacity-70">{jumlah(t.id)}</span>
           </button>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownTrayIcon, LockClosedIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useFetch, bukaLampiran } from "../lib/api";
@@ -40,12 +40,25 @@ function Daftar({ kategori }) {
 
   const buka = (path) => bukaLampiran(path).catch((e) => toast.galat(e));
   const kolom = kategori === "regulasi" ? 7 : 5;
+  const [statusCari, setStatusCari] = useState("");
+  const sudahFilter = !!(q.trim() || filter || tahun);
+
+  useEffect(() => {
+    if (loading || error || !sudahFilter) return undefined;
+    const t = setTimeout(() => {
+      setStatusCari(rows.length === 0 ? "Tidak ada dokumen yang cocok." : `Menampilkan ${rows.length} dokumen.`);
+    }, 450);
+    return () => clearTimeout(t);
+  }, [loading, error, sudahFilter, rows.length]);
 
   return (
     <>
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {sudahFilter ? statusCari : ""}
+      </p>
       {tersembunyi > 0 && (
         <p className="mt-5 flex flex-wrap items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
-          <LockClosedIcon className="h-4 w-4" />
+          <LockClosedIcon className="h-4 w-4" aria-hidden="true" />
           Ada {tersembunyi} dokumen yang hanya bisa dilihat akun yang sudah masuk.
           <Link to="/login" state={{ from: "/layanan/anggaran" }} className="font-semibold underline">Masuk</Link>
         </p>
@@ -53,7 +66,7 @@ function Daftar({ kategori }) {
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -122,7 +135,7 @@ function Daftar({ kategori }) {
                     <>
                       <td className="px-4 py-3 font-semibold text-navy">
                         {d.judul}
-                        {d.akses === "login" && <LockClosedIcon className="ml-1.5 inline h-4 w-4 text-slate-400" aria-label="Khusus akun login" />}
+                        {d.akses === "login" && <LockClosedIcon className="ml-1.5 inline h-4 w-4 text-slate-400" role="img" aria-label="Khusus akun login" />}
                       </td>
                       <td className="px-4 py-3">{d.periode || "-"}</td>
                       <td className="px-4 py-3">{d.tahun}</td>
@@ -131,10 +144,10 @@ function Daftar({ kategori }) {
                   <td className="px-4 py-3 text-right">
                     {d.file ? (
                       <button type="button" onClick={() => buka(d.file)} className="inline-flex items-center gap-1 font-semibold text-primary">
-                        <ArrowDownTrayIcon className="h-4 w-4" /> Buka
+                        <ArrowDownTrayIcon className="h-4 w-4" aria-hidden="true" /> Buka
                       </button>
                     ) : (
-                      <span className="text-xs text-slate-400">Belum tersedia</span>
+                      <span className="text-xs text-slate-500">Belum tersedia</span>
                     )}
                   </td>
                 </tr>

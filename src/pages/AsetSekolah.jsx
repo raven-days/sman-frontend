@@ -75,7 +75,7 @@ export default function AsetSekolah() {
 
   return (
     <div className="mx-auto max-w-[900px] px-5 py-14 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
         <Link to="/layanan" className="hover:text-primary">Layanan</Link> / Aset
       </nav>

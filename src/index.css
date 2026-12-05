@@ -221,3 +221,17 @@ h3 {
 
   flex-shrink: 0;
 }
+
+@media (max-height: 280px) {
+  header .navbar-topbar-inner {
+    padding-block: 2px;
+  }
+
+  nav .navbar-main-inner {
+    min-height: 48px;
+  }
+
+  header .ornamen-navbar {
+    display: none;
+  }
+}

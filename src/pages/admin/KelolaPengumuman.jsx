@@ -166,7 +166,7 @@ export default function KelolaPengumuman() {
 
       <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-600">
             <tr>
               <th className="w-20 px-4 py-3">Gambar</th>
               <th className="px-4 py-3">Judul</th>

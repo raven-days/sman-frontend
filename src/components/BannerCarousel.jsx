@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "@heroicons/react/24/outline";
 import { kurangGerak } from "./Reveal";
 
 const JEDA_OTOMATIS = 5000; // geser otomatis tiap 5 detik
@@ -31,32 +31,51 @@ export default function BannerCarousel({ utama, items = [] }) {
   const slides = [{ id: "utama", utama: true }, ...banner];
   const jumlah = slides.length;
   const [idx, setIdx] = useState(0);
-  const [jeda, setJeda] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [touchPaused, setTouchPaused] = useState(false);
+  const [dijedaUser, setDijedaUser] = useState(false);
+  const [pengumuman, setPengumuman] = useState("");
   const mulaiX = useRef(null);
   const timerLepas = useRef(null);
   const aktif = jumlah ? Math.min(idx, jumlah - 1) : 0;
+  const gerakDikurangi = kurangGerak();
+  const jeda = hovered || focused || touchPaused || dijedaUser;
 
-  // Geser otomatis. Berhenti saat disentuh/disorot, tab tersembunyi, atau animasi dikurangi.
+  // Geser otomatis. Berhenti saat disentuh/disorot, difokuskan, dijeda pengguna, tab tersembunyi, atau animasi dikurangi.
   useEffect(() => {
-    if (jumlah < 2 || jeda || kurangGerak()) return undefined;
+    if (jumlah < 2 || jeda || gerakDikurangi) return undefined;
     const t = setTimeout(() => {
-      if (document.visibilityState === "visible") setIdx((i) => (Math.min(i, jumlah - 1) + 1) % jumlah);
+      if (document.visibilityState === "visible") {
+        setIdx((i) => (Math.min(i, jumlah - 1) + 1) % jumlah);
+        setPengumuman("");
+      }
     }, aktif === 0 ? JEDA_UTAMA : JEDA_OTOMATIS);
     return () => clearTimeout(t);
-  }, [jumlah, jeda, aktif]);
+  }, [jumlah, jeda, gerakDikurangi, aktif]);
 
   useEffect(() => () => clearTimeout(timerLepas.current), []);
 
-  const ke = (n) => setIdx(((n % jumlah) + jumlah) % jumlah);
+  const ke = (n, dariKontrol = false) => {
+    const berikutnya = ((n % jumlah) + jumlah) % jumlah;
+    setIdx(berikutnya);
+    if (dariKontrol) {
+      const slide = slides[berikutnya];
+      const judul = slide?.utama ? "Utama" : slide?.judul;
+      setPengumuman(
+        judul ? `Banner ${berikutnya + 1} dari ${jumlah}: ${judul}` : `Banner ${berikutnya + 1} dari ${jumlah}`,
+      );
+    }
+  };
 
   const sentuhMulai = (e) => {
     clearTimeout(timerLepas.current);
-    setJeda(true);
+    setTouchPaused(true);
     mulaiX.current = e.touches[0].clientX;
   };
   const lepas = () => {
     clearTimeout(timerLepas.current);
-    timerLepas.current = setTimeout(() => setJeda(false), JEDA_SETELAH_SENTUH);
+    timerLepas.current = setTimeout(() => setTouchPaused(false), JEDA_SETELAH_SENTUH);
   };
   const sentuhSelesai = (e) => {
     const x0 = mulaiX.current;
@@ -81,11 +100,16 @@ export default function BannerCarousel({ utama, items = [] }) {
       onTouchStart={sentuhMulai}
       onTouchEnd={sentuhSelesai}
       onTouchCancel={sentuhBatal}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setJeda(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setJeda(false)}
-      onFocus={() => setJeda(true)}
-      onBlur={() => setJeda(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
+      }}
     >
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {pengumuman}
+      </p>
       <div
         className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
         style={{ transform: `translateX(-${aktif * 100}%)` }}
@@ -145,31 +169,46 @@ export default function BannerCarousel({ utama, items = [] }) {
           <button
             type="button"
             aria-label="Banner sebelumnya"
-            onClick={() => ke(aktif - 1)}
-            className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/35 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/55 sm:block"
+            onClick={() => ke(aktif - 1, true)}
+            className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/35 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:block"
           >
-            <ChevronLeftIcon className="h-5 w-5" />
+            <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
           </button>
           <button
             type="button"
             aria-label="Banner berikutnya"
-            onClick={() => ke(aktif + 1)}
-            className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/35 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/55 sm:block"
+            onClick={() => ke(aktif + 1, true)}
+            className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/35 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:block"
           >
-            <ChevronRightIcon className="h-5 w-5" />
+            <ChevronRightIcon className="h-5 w-5" aria-hidden="true" />
           </button>
-          <div className="absolute inset-x-0 bottom-1 flex justify-center">
+          <div className="absolute inset-x-0 bottom-1 flex items-center justify-center">
+            {!gerakDikurangi && (
+              <button
+                type="button"
+                aria-pressed={dijedaUser}
+                aria-label={dijedaUser ? "Lanjutkan banner otomatis" : "Jeda banner otomatis"}
+                onClick={() => setDijedaUser((v) => !v)}
+                className="mr-1 rounded-full bg-black/35 p-1.5 text-white backdrop-blur-sm transition-colors hover:bg-black/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {dijedaUser ? (
+                  <PlayIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <PauseIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+            )}
             {slides.map((b, i) => (
               <button
                 key={b.id}
                 type="button"
                 aria-label={`Banner ${i + 1}`}
                 aria-current={i === aktif}
-                onClick={() => ke(i)}
-                className="p-2"
+                onClick={() => ke(i, true)}
+                className="rounded-full p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span
-                  className={`block h-2.5 rounded-full transition-all ${
+                  className={`block h-2.5 rounded-full transition-all motion-reduce:transition-none ${
                     i === aktif ? "w-6 bg-white" : "w-2.5 bg-white/50"
                   }`}
                 />

@@ -38,6 +38,7 @@ export function ConfirmProvider({ children }) {
   const ketikId = useId();
 
   const selesai = useCallback((hasil) => {
+    if (!hasil && sibuk.current) return;
     const cur = aktif.current;
     aktif.current = null;
     setState(null);
@@ -45,6 +46,9 @@ export function ConfirmProvider({ children }) {
   }, []);
 
   const confirm = useCallback((opts) => {
+    if (sibuk.current) {
+      return Promise.resolve(false);
+    }
     aktif.current?.resolve(false); // dialog lama (kalau ada) dianggap dibatalkan
     return new Promise((resolve) => {
       sibuk.current = false;
@@ -78,7 +82,8 @@ export function ConfirmProvider({ children }) {
     } catch (e) {
       sibuk.current = false;
       setBusy(false);
-      if (e?.status !== 401) setError(e?.message || "Tindakan gagal. Silakan coba lagi.");
+      if (e?.status === 401) selesai(false);
+      else setError(e?.message || "Tindakan gagal. Silakan coba lagi.");
     }
   };
 
@@ -96,7 +101,7 @@ export function ConfirmProvider({ children }) {
           role={tone === "primary" ? "dialog" : "alertdialog"}
           size="max-w-md"
           locked={busy}
-          describedBy={descId}
+          describedBy={o.description ? descId : undefined}
           onClose={() => selesai(false)}
           footer={
             <>

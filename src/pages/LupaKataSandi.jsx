@@ -40,11 +40,11 @@ export default function LupaKataSandi() {
     <div className="grid min-h-[calc(100vh-112px)] lg:grid-cols-2">
       <aside className="hidden flex-col justify-center bg-navy px-14 text-white lg:flex">
         <p className="text-xs font-bold uppercase tracking-widest text-blue-300">Bantuan akun</p>
-        <h1 className="mt-4 text-4xl font-extrabold leading-tight">
+        <p className="mt-4 text-4xl font-extrabold leading-tight">
           Lupa kata sandi?
           <br />
           Tenang, ada jalannya.
-        </h1>
+        </p>
         <p className="mt-5 max-w-md text-blue-100">
           Akun dikelola oleh Tata Usaha, jadi kata sandi diatur ulang oleh petugas. Kata sandi lama tidak bisa dilihat siapa pun.
         </p>
@@ -56,7 +56,7 @@ export default function LupaKataSandi() {
         </ol>
       </aside>
 
-      <main className="flex items-center justify-center px-5 py-10">
+      <div className="flex items-center justify-center px-5 py-10">
         <div className="w-full max-w-md">
           <Link to="/login" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-primary">
             <ArrowLeftIcon className="h-4 w-4" /> Kembali ke halaman masuk
@@ -67,7 +67,7 @@ export default function LupaKataSandi() {
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-green-50 text-green-600">
                 <CheckCircleIcon className="h-8 w-8" />
               </span>
-              <h2 className="mt-4 text-3xl font-extrabold text-navy">Permintaan terkirim</h2>
+              <h1 className="mt-4 text-3xl font-extrabold text-navy">Permintaan terkirim</h1>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Jika akun Anda terdaftar, Tata Usaha akan memprosesnya pada jam layanan. Kata sandi sementara diberikan
                 langsung oleh petugas, tidak dikirim lewat email.
@@ -95,7 +95,7 @@ export default function LupaKataSandi() {
           ) : (
             <>
               <p className="text-xs font-bold uppercase tracking-widest text-primary">Bantuan akun</p>
-              <h2 className="mt-1 text-3xl font-extrabold text-navy">Lupa Kata Sandi</h2>
+              <h1 className="mt-1 text-3xl font-extrabold text-navy">Lupa Kata Sandi</h1>
               <p className="mt-1 text-sm text-slate-600">
                 Masukkan identitas akun Anda. Permintaan akan diteruskan ke Tata Usaha untuk diatur ulang.
               </p>
@@ -161,7 +161,7 @@ export default function LupaKataSandi() {
             </>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

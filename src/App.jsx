@@ -13,13 +13,14 @@ import Kepegawaian from "./pages/Kepegawaian";
 import AdministrasiPersuratan from "./pages/AdministrasiPersuratan";
 import Kontak from "./pages/Kontak";
 import TimPengembang from "./pages/TimPengembang";
+import KebijakanPrivasi from "./pages/KebijakanPrivasi";
 import Ajukan from "./pages/Ajukan";
 import Akun from "./pages/Akun";
 import PengajuanList from "./pages/PengajuanList";
 import PengajuanDetail from "./pages/PengajuanDetail";
 import PetugasList from "./pages/PetugasList";
 import PetugasDetail from "./pages/PetugasDetail";
-import ComingSoon from "./pages/ComingSoon";
+
 import AdminLayout from "./pages/admin/AdminLayout";
 import TuLayout from "./pages/admin/TuLayout";
 import TuDashboard from "./pages/admin/Dashboard";
@@ -44,9 +45,64 @@ import KelolaDokumentasi from "./pages/admin/KelolaDokumentasi";
 import FasilitasSekolah from "./pages/FasilitasSekolah";
 import AjukanTamu from "./pages/AjukanTamu";
 import KelolaLayanan from "./pages/admin/KelolaLayanan";
+import NotFound from "./pages/NotFound";
+
+
+const PAGE_TITLES = {
+  "/": "Beranda",
+  "/login": "Masuk",
+  "/lupa-kata-sandi": "Lupa Kata Sandi",
+  "/cek-status": "Cek Status Pengajuan",
+  "/layanan": "Daftar Layanan",
+  "/layanan/kepegawaian": "Kepegawaian",
+  "/layanan/aset": "Aset Sekolah",
+  "/layanan/anggaran": "Anggaran",
+  "/layanan/administrasi-persuratan": "Administrasi & Persuratan",
+  "/layanan/kebersihan-keamanan": "Kebersihan & Keamanan",
+  "/pengumuman": "Pengumuman",
+  "/kontak": "Kontak",
+  "/kebijakan-privasi": "Kebijakan Privasi",
+  "/ajukan": "Ajukan Layanan",
+  "/akun": "Akun Saya",
+  "/ganti-sandi": "Ganti Kata Sandi",
+  "/pengajuan": "Pengajuan Saya",
+  "/petugas": "Antrian Pengajuan",
+  "/tu": "Dashboard Staf TU",
+  "/tu/layanan": "Akses Layanan Pengajuan",
+  "/tu/sk": "Kelola SK & SOP",
+  "/tu/pegawai": "Kelola Pegawai",
+  "/tu/siswa": "Kelola Siswa",
+  "/tu/anggaran": "Kelola Anggaran",
+  "/tu/pengumuman": "Kelola Pengumuman",
+  "/tu/banner": "Kelola Banner",
+  "/tu/kontak": "Kontak & FAQ",
+  "/tu/aset": "Kelola Aset",
+  "/tu/dokumentasi": "Dokumentasi Fasilitas",
+  "/admin": "Dashboard Admin",
+  "/admin/akun": "Kelola Akun",
+  "/admin/permintaan-reset": "Permintaan Reset Sandi",
+  "/admin/audit": "Log Audit",
+};
+
+function getPageTitle(pathname) {
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  let title = PAGE_TITLES[clean];
+  if (!title) {
+    if (clean.startsWith("/layanan/pengajuan/")) title = "Ajukan Layanan Tanpa Akun";
+    else if (clean.startsWith("/layanan/")) title = "Detail Layanan";
+    else if (clean.startsWith("/pengumuman/")) title = "Detail Pengumuman";
+    else if (clean.startsWith("/pengajuan/")) title = "Detail Pengajuan";
+    else if (clean.startsWith("/petugas/")) title = "Detail Pengajuan Petugas";
+    else title = "Halaman Tidak Ditemukan";
+  }
+  return `${title} | LASempat SMAN 104`;
+}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
+  useEffect(() => {
+    document.title = getPageTitle(pathname);
+  }, [pathname]);
   useEffect(() => {
     if (hash) {
       const el = document.querySelector(hash);
@@ -76,13 +132,21 @@ export default function App() {
     <>
       <ScrollManager />
       <div className="flex min-h-screen flex-col">
+        <a
+          href="#main-content"
+          onClick={() => document.getElementById("main-content")?.focus()}
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-navy focus:shadow-lg"
+        >
+          Lewati ke konten utama
+        </a>
         <Navbar />
-        <div className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1">
           <PageTransition>
           <Routes>
             {/* Halaman publik */}
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/masuk" element={<Navigate to="/login" replace />} />
             <Route path="/lupa-kata-sandi" element={<LupaKataSandi />} />
             <Route path="/cek-status" element={<CekStatus />} />
             <Route path="/layanan" element={<LayananList />} />
@@ -100,6 +164,7 @@ export default function App() {
             <Route path="/pengumuman/:id" element={<PengumumanDetail />} />
             <Route path="/kontak" element={<Kontak />} />
             <Route path="/tim-pengembang" element={<TimPengembang />} />
+            <Route path="/kebijakan-privasi" element={<KebijakanPrivasi />} />
             <Route path="/ajukan" element={<Ajukan />} />
 
 
@@ -144,11 +209,11 @@ export default function App() {
             <Route path="/admin/pegawai" element={<Navigate to="/tu/pegawai" replace />} />
             <Route path="/admin/pengumuman" element={<Navigate to="/tu/pengumuman" replace />} />
 
-            {/* Halaman lain (denah, pengumuman, dst.) masih placeholder */}
-            <Route path="{/* Halaman lain yang belum ada masih placeholder */}" element={<ComingSoon />} />
+            {/* Halaman tidak ditemukan */}
+            <Route path="*" element={<NotFound />} />
           </Routes>
           </PageTransition>
-        </div>
+        </main>
         <Footer />
       </div>
     </>

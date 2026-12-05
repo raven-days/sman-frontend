@@ -39,7 +39,7 @@ export default function GantiSandi() {
   return (
     <div className="mx-auto max-w-[520px] px-5 py-12 sm:px-8">
       {!wajib && (
-        <nav className="text-xs text-slate-500">
+        <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
           <Link to="/akun" className="hover:text-primary">Akun Saya</Link> / Ganti Kata Sandi
         </nav>
       )}

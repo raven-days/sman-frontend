@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../lib/api";
 import { useToast } from "../context/Toast";
@@ -20,6 +20,7 @@ const btn = "rounded-lg px-5 py-2.5 text-sm font-semibold";
 export default function PetugasDetail() {
   const { id } = useParams();
   const toast = useToast();
+  const penolakanDescriptionId = useId();
   const [req, setReq] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -83,7 +84,7 @@ export default function PetugasDetail() {
   const s = req.status;
   return (
     <div className="mx-auto max-w-[900px] px-5 py-12 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/akun" className="hover:text-primary">Akun Saya</Link> /{" "}
         <Link to="/petugas" className="hover:text-primary">Antrian Pengajuan</Link> / {req.id}
       </nav>
@@ -199,6 +200,7 @@ export default function PetugasDetail() {
         <Modal
           title="Tolak pengajuan ini?"
           role="alertdialog"
+          describedBy={penolakanDescriptionId}
           locked={saving}
           onClose={() => setModal(null)}
           footer={
@@ -216,7 +218,7 @@ export default function PetugasDetail() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800">
+          <p id={penolakanDescriptionId} className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800">
             Penolakan bersifat final dan pemohon tidak bisa mengirim ulang. Jika isian hanya perlu dibetulkan, gunakan Minta Perbaikan.
           </p>
           <Field label="Alasan penolakan" required error={errAlasan} className="mt-4">

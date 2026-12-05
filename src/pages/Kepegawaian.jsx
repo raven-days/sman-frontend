@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { GURU, TENDIK } from "../data/pegawai";
@@ -16,10 +16,23 @@ export default function Kepegawaian() {
   const [q, setQ] = useState("");
   const tab = TABS.find((t) => t.id === params.get("tab")) || TABS[0];
   const rows = tab.data.filter((r) => `${r.nama} ${r.jabatan}`.toLowerCase().includes(q.toLowerCase()));
+  const [statusCari, setStatusCari] = useState("");
+  const sudahCari = !!q.trim();
+
+  useEffect(() => {
+    if (!DEMO && (loading || error)) return undefined;
+    if (!sudahCari) return undefined;
+    const t = setTimeout(() => {
+      setStatusCari(
+        rows.length === 0 ? "Tidak ada data yang cocok." : `Menampilkan ${rows.length} data ${tab.label.toLowerCase()}.`,
+      );
+    }, 450);
+    return () => clearTimeout(t);
+  }, [loading, error, sudahCari, rows.length, tab.label]);
 
   return (
     <div className="mx-auto max-w-[1000px] px-5 py-12 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
         <Link to="/layanan" className="hover:text-primary">Layanan</Link> / Kepegawaian
       </nav>
@@ -36,13 +49,13 @@ export default function Kepegawaian() {
             onClick={() => { setParams({ tab: t.id }); setQ(""); }}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${tab.id === t.id ? "bg-white text-primary shadow-sm" : "text-slate-500 hover:text-navy"}`}
           >
-            {t.label} <span className="text-xs font-normal text-slate-400">({t.data.length})</span>
+            {t.label} <span className="text-xs font-normal text-slate-600">({t.data.length})</span>
           </button>
         ))}
       </div>
 
       <div className="relative mt-5 max-w-md">
-        <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+        <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" aria-hidden="true" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -54,6 +67,9 @@ export default function Kepegawaian() {
 
 {!DEMO && loading && <DaftarBarisSkeleton n={6} className="mt-5" />}
 {!DEMO && error && <p role="alert" className="mt-5 text-sm text-red-600">{error}</p>}
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {sudahCari ? statusCari : ""}
+      </p>
       <div className="mt-5 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full min-w-[520px] text-left text-sm">
           <thead className="bg-surface text-xs uppercase tracking-wide text-slate-500">
@@ -77,7 +93,7 @@ export default function Kepegawaian() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-slate-400">Sumber: daftar nama dari Tata Usaha SMA Negeri 104 Jakarta.</p>
+      <p className="mt-3 text-xs text-slate-500">Sumber: daftar nama dari Tata Usaha SMA Negeri 104 Jakarta.</p>
     </div>
   );
 }

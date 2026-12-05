@@ -17,7 +17,7 @@ export default function PanelLayout({ judul, menu }) {
     <div className="mx-auto grid max-w-[1200px] gap-6 px-5 py-10 sm:px-8 md:grid-cols-[220px_1fr]">
       <aside className="min-w-0">
         <p className="text-xs font-bold uppercase tracking-widest text-primary">{judul}</p>
-        <nav className="mt-3 flex gap-2 overflow-x-auto md:flex-col">
+        <nav aria-label="Menu panel" className="mt-3 flex gap-2 overflow-x-auto md:flex-col">
           {menu.filter(boleh).map((m) => (
             <NavLink
               key={m.to}

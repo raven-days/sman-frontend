@@ -176,12 +176,12 @@ function Peringatan({ children }) {
   );
 }
 
-function Pilihan({ name, value, onChange, opsi }) {
+function Pilihan({ name, value, onChange, opsi, fieldProps = {} }) {
   return (
     <div className="flex flex-wrap gap-3">
       {opsi.map(([v, teks]) => (
         <label key={v} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-2.5 text-sm ${value === v ? "border-primary bg-blue-50 font-semibold text-navy" : "border-line hover:bg-surface"}`}>
-          <input type="radio" name={name} checked={value === v} onChange={() => onChange(v)} className="h-4 w-4 accent-[#0878d1]" />
+          <input {...fieldProps} type="radio" name={name} checked={value === v} onChange={() => onChange(v)} className="h-4 w-4 accent-[#0878d1]" />
           {teks}
         </label>
       ))}
@@ -191,16 +191,25 @@ function Pilihan({ name, value, onChange, opsi }) {
 
 /** Pilihan Ya/Tidak. "Ya" memunculkan kolom nama, "Tidak" memunculkan peringatan halus. */
 function YaTidak({ id, label, nilai, onNilai, nama, onNama, labelNama, peringatan, error, errorNama, note }) {
+  const errorNamaId = useId();
+
   return (
-    <Field id={id} label={label} required error={error} note={note}>
+    <Field id={id} label={label} required error={error} note={note} group>
       <Pilihan name={id} value={nilai} onChange={onNilai} opsi={[["ya", "Ya"], ["tidak", "Tidak"]]} />
       {nilai === "ya" && (
         <div className="mt-3">
           <label htmlFor={`${id}-nama`} className="mb-1.5 block text-sm font-semibold text-navy">
             {labelNama}<span className="text-red-600"> *</span>
           </label>
-          <input id={`${id}-nama`} value={nama || ""} onChange={(e) => onNama(e.target.value)} className={input} />
-          {errorNama && <p role="alert" className="mt-1 text-xs font-medium text-red-600">{errorNama}</p>}
+          <input
+            id={`${id}-nama`}
+            value={nama || ""}
+            onChange={(e) => onNama(e.target.value)}
+            aria-invalid={errorNama ? "true" : undefined}
+            aria-describedby={errorNama ? errorNamaId : undefined}
+            className={input}
+          />
+          {errorNama && <p id={errorNamaId} role="alert" className="mt-1 text-xs font-medium text-red-600">{errorNama}</p>}
         </div>
       )}
       {nilai === "tidak" && <Peringatan>{peringatan}</Peringatan>}
@@ -209,11 +218,12 @@ function YaTidak({ id, label, nilai, onNilai, nama, onNama, labelNama, peringata
 }
 
 /** Nama guru/tendik: pilih dari daftar ATAU ketik sendiri (untuk yang belum terdata). */
-function IsianNama({ id, value, onChange, guru, tendik }) {
+function IsianNama({ id, value, onChange, guru, tendik, fieldProps = {} }) {
   const daftar = useId();
   return (
     <>
       <input
+        {...fieldProps}
         id={id}
         list={daftar}
         value={value || ""}
@@ -231,7 +241,7 @@ function IsianNama({ id, value, onChange, guru, tendik }) {
 }
 
 /** Kolom NIS dengan pencarian: ketik nama atau NIS, pilih dari hasil. */
-function CariSiswa({ id, value, onChange, onPilih, label }) {
+function CariSiswa({ id, value, onChange, onPilih, label, fieldProps = {} }) {
   const { user } = useApp();
   const [hasil, setHasil] = useState([]);
   const [buka, setBuka] = useState(false);
@@ -268,7 +278,7 @@ function CariSiswa({ id, value, onChange, onPilih, label }) {
   if (!user) {
     return (
       <>
-        <input id={id} value={value || ""} onChange={(e) => onChange(e.target.value)} placeholder="Masukkan NIS" className={input} />
+        <input {...fieldProps} id={id} value={value || ""} onChange={(e) => onChange(e.target.value)} placeholder="Masukkan NIS" className={input} />
         <p className="mt-1 text-xs text-slate-500">Masuk ke akun untuk memakai pencarian NIS.</p>
       </>
     );
@@ -282,6 +292,7 @@ function CariSiswa({ id, value, onChange, onPilih, label }) {
     >
       <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-3.5 h-5 w-5 text-slate-400" />
       <input
+        {...fieldProps}
         id={id}
         role="combobox"
         aria-expanded={buka && (hasil.length > 0 || dicari)}
@@ -432,7 +443,7 @@ export default function FormGuru({ values, onChange, errors = {}, notes = {}, sh
 
           {jenis === "Surat Tugas" && (
             <>
-              <Field id="kepsek" label="Apakah pengajuan ini telah mendapat persetujuan Kepala Sekolah?" required error={errors.disetujui_kepsek} note={notes.disetujui_kepsek}>
+              <Field id="kepsek" label="Apakah pengajuan ini telah mendapat persetujuan Kepala Sekolah?" required error={errors.disetujui_kepsek} note={notes.disetujui_kepsek} group>
                 <Pilihan name="kepsek" value={d.disetujui_kepsek} onChange={(v) => set({ disetujui_kepsek: v })} opsi={[["ya", "Ya"], ["tidak", "Tidak"]]} />
                 {d.disetujui_kepsek === "tidak" && (
                   <Peringatan>Disarankan untuk konfirmasi/koordinasi dengan Kepala Sekolah terlebih dahulu sebelum mengajukan.</Peringatan>
@@ -440,7 +451,7 @@ export default function FormGuru({ values, onChange, errors = {}, notes = {}, sh
               </Field>
 
               <h3 className="pt-2 text-sm font-bold uppercase tracking-wide text-slate-500">Detail surat tugas</h3>
-              <Field id="tipe" label="Tipe penerima tugas" required>
+              <Field id="tipe" label="Tipe penerima tugas" required group>
                 <Pilihan name="tipe" value={d.tipe} onChange={setTipe} opsi={[["perorangan", "Perorangan"], ["kelompok", "Kelompok"]]} />
               </Field>
 
@@ -554,7 +565,7 @@ export default function FormGuru({ values, onChange, errors = {}, notes = {}, sh
               />
 
               <h3 className="pt-2 text-sm font-bold uppercase tracking-wide text-slate-500">Detail surat tugas</h3>
-              <Field id="tipe" label="Tipe penerima tugas" required>
+              <Field id="tipe" label="Tipe penerima tugas" required group>
                 <Pilihan name="tipe" value={d.tipe} onChange={setTipe} opsi={[["perorangan", "Perorangan"], ["kelompok", "Kelompok"]]} />
               </Field>
 

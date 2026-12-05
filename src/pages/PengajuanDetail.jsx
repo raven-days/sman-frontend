@@ -57,6 +57,7 @@ export default function PengajuanDetail() {
 
   const resubmit = async () => {
     const e = req.data ? validateGuru(values, req.ownerRole) : validate(values);
+    Object.assign(e, validate(values, { attachmentsOnly: true }));
     setErrors(e);
     if (Object.keys(e).length) return;
     setSending(true);
@@ -85,7 +86,7 @@ if (req.data) {
 
   return (
     <div className="mx-auto max-w-[860px] px-5 py-12 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/akun" className="hover:text-primary">Akun Saya</Link> /{" "}
         <Link to="/pengajuan" className="hover:text-primary">Pengajuan Saya</Link> / {req.id}
       </nav>

@@ -11,7 +11,7 @@ const SLUG = "administrasi-persuratan";
 export default function AdministrasiPersuratan() {
   return (
     <div className="mx-auto max-w-[900px] px-5 py-12 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
         <Link to="/layanan" className="hover:text-primary">Layanan</Link> / Administrasi & Persuratan
       </nav>

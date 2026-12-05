@@ -79,7 +79,7 @@ export default function CekStatusPanel() {
 
       <form onSubmit={cari} className="mt-5 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <input
             value={nomor}
             onChange={(e) => { setNomor(e.target.value); if (galat) setGalat(""); }}
@@ -108,6 +108,10 @@ export default function CekStatusPanel() {
           {loading ? "Mencari..." : "Cek Status"}
         </button>
       </form>
+
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {hasil ? `Status pengajuan ${tamu ? hasil.kode : hasil.id}: ${hasil.status}.` : ""}
+      </p>
 
       {galat && (
         <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{galat}</p>

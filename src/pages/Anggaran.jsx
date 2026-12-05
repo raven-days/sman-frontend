@@ -8,7 +8,7 @@ const SLUG = "anggaran";
 export default function Anggaran() {
   return (
     <div className="mx-auto max-w-[1000px] px-5 py-12 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
         <Link to="/layanan" className="hover:text-primary">Layanan</Link> / Anggaran
       </nav>

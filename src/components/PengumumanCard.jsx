@@ -16,8 +16,7 @@ export default function PengumumanCard({ p }) {
       )}
       <div className="p-6">
         <div className="flex items-center justify-between text-xs">
-          <span className="rounded-full bg-blue-50 px-3 py-1 font-semibold text-primary">{p.kategori}</span>
-          <span className="text-slate-500">{tgl(p.tanggal)}</span>
+        <span className="rounded-full bg-blue-50 px-3 py-1 font-semibold text-primary-dark">{p.kategori}</span>          <span className="text-slate-500">{tgl(p.tanggal)}</span>
         </div>
         <h3 className="mt-4 text-lg font-bold leading-snug text-navy">{p.judul}</h3>
         <p className="mt-2 text-sm leading-6 text-slate-600">{p.ringkasan}</p>

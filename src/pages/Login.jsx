@@ -138,11 +138,11 @@ export default function Login() {
         <MedaliKawung className="pointer-events-none absolute -right-20 -top-24 z-0 h-[340px] w-[340px]" />
 
         <p className="text-xs font-bold uppercase tracking-widest text-blue-300">Portal layanan resmi</p>
-        <h1 className="mt-4 text-4xl font-extrabold leading-tight">
+        <p className="mt-4 text-4xl font-extrabold leading-tight">
           Layanan Tata Usaha
           <br />
           SMAN 104 Jakarta
-        </h1>
+        </p>
         <p className="mt-5 max-w-md text-blue-100">
           Akses layanan administrasi sekolah dengan mudah dan terintegrasi dalam satu portal.
         </p>
@@ -151,14 +151,14 @@ export default function Login() {
         </p>
       </aside>
 
-      <main className="flex items-center justify-center px-5 py-10">
+      <div className="flex items-center justify-center px-5 py-10">
         <div className="w-full max-w-md">
           <Link to="/" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-primary">
             <ArrowLeftIcon className="h-4 w-4" /> Kembali ke beranda
           </Link>
 
           <p className="text-xs font-bold uppercase tracking-widest text-primary">Selamat datang</p>
-          <h2 className="mt-1 text-3xl font-extrabold text-navy">Masuk ke Akun Anda</h2>
+          <h1 className="mt-1 text-3xl font-extrabold text-navy">Masuk ke Akun Anda</h1>
           <p className="mt-1 text-sm text-slate-600">Pilih peran, lalu masukkan informasi akun Anda.</p>
 
           <form onSubmit={submit} className="mt-7 space-y-5" noValidate>
@@ -172,7 +172,7 @@ export default function Login() {
                     onClick={() => setRole(r)}
                     aria-pressed={role.id === r.id}
                     className={`rounded-lg px-2 py-2.5 text-xs font-semibold transition-colors ${
-                      role.id === r.id ? "bg-white text-primary shadow-sm" : "text-slate-500 hover:text-navy"
+                      role.id === r.id ? "bg-white text-primary shadow-sm" : "text-slate-600 hover:text-navy"
                     }`}
                   >
                     {r.label}
@@ -213,7 +213,7 @@ export default function Login() {
                   type="button"
                   onClick={() => setLihat(!lihat)}
                   aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-navy"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-500 hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {lihat ? <EyeSlashIcon className="h-5 w-5" /> : <EyeIcon className="h-5 w-5" />}
                 </button>
@@ -253,12 +253,12 @@ export default function Login() {
             </Link>
           </p>
           {DEMO && (
-            <p className="mt-4 text-center text-xs text-slate-400">
+            <p className="mt-4 text-center text-xs text-slate-500">
               Mode demo: isi identitas dan kata sandi apa saja. Menu yang terbuka mengikuti peran yang dipilih.
             </p>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

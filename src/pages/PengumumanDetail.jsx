@@ -8,7 +8,7 @@ export default function PengumumanDetail() {
 
   return (
     <div className="mx-auto max-w-[800px] px-5 py-12 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
         <Link to="/pengumuman" className="hover:text-primary">Pengumuman</Link> / Detail
       </nav>
@@ -19,7 +19,7 @@ export default function PengumumanDetail() {
       {p && (
         <article className="mt-5">
           <div className="flex items-center gap-3 text-xs">
-            <span className="rounded-full bg-blue-50 px-3 py-1 font-semibold text-primary">{p.kategori}</span>
+            <span className="rounded-full bg-blue-50 px-3 py-1 font-semibold text-primary-dark">{p.kategori}</span>
             <span className="text-slate-500">{tgl(p.tanggal)}</span>
           </div>
           <h1 className="mt-3 text-3xl font-extrabold leading-tight text-navy">{p.judul}</h1>

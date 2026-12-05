@@ -1,32 +1,112 @@
-import { useState } from "react";
+import { Children, Fragment, cloneElement, isValidElement, useId, useState } from "react";
 import { ExclamationTriangleIcon, ArrowUpTrayIcon, XMarkIcon, DocumentIcon } from "@heroicons/react/24/outline";
 import { JENIS_SURAT } from "../data/content";
 
 const MAX_MB = 2;
 const MAX_FILES = 5;
+const MAX_TOTAL_MB = 10;
 const OK_EXT = ["pdf", "jpg", "jpeg", "png"];
 export const input =
   "h-12 w-full rounded-lg border border-line px-4 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-surface";
 
-export function validate(v) {
+function validateAttachments(files = []) {
+  if (files.length > MAX_FILES) return `Maksimal ${MAX_FILES} file.`;
+
+  let totalSize = 0;
+  for (const item of files) {
+    const name = item.file?.name || item.nama || "Lampiran";
+    const ext = name.split(".").pop().toLowerCase();
+    if (!OK_EXT.includes(ext)) return `${name}: jenis file harus PDF, JPG, JPEG, atau PNG.`;
+
+    const size = item.file ? item.file.size : Number(item.ukuran_bytes);
+    if (!Number.isFinite(size) || size < 0) return `${name}: ukuran file tidak dapat divalidasi.`;
+    if (size > MAX_MB * 1024 * 1024) return `${name}: ukuran melebihi ${MAX_MB} MB.`;
+    totalSize += size;
+  }
+
+  if (totalSize > MAX_TOTAL_MB * 1024 * 1024) {
+    return `Total ukuran lampiran maksimal ${MAX_TOTAL_MB} MB.`;
+  }
+  return "";
+}
+
+export function validate(v, { attachmentsOnly = false } = {}) {
   const e = {};
-  if (!v.jenis) e.jenis = "Pilih jenis layanan.";
-  if (!v.perihal || v.perihal.trim().length < 5) e.perihal = "Tuliskan perihal minimal 5 karakter.";
-  if (!v.tanggal) e.tanggal = "Pilih tanggal dibutuhkan.";
+  if (!attachmentsOnly) {
+    if (!v.jenis) e.jenis = "Pilih jenis layanan.";
+    if (!v.perihal || v.perihal.trim().length < 5) e.perihal = "Tuliskan perihal minimal 5 karakter.";
+    if (!v.tanggal) e.tanggal = "Pilih tanggal dibutuhkan.";
+  }
+  const attachmentError = validateAttachments(v.lampiran);
+  if (attachmentError) e.lampiran = attachmentError;
   return e;
 }
 
-export function Field({ id, label, required, hint, error, note, children }) {
+function mergeIds(...values) {
+  return [...new Set(values.flatMap((value) => (value ? value.split(/\s+/) : [])))].join(" ");
+}
+
+function applyFieldProps(children, fieldProps) {
+  return Children.map(children, (child) => {
+    if (!isValidElement(child)) return child;
+    if (child.type === Fragment) {
+      return cloneElement(child, {}, applyFieldProps(child.props.children, fieldProps));
+    }
+
+    if (typeof child.type === "string") {
+      if (["input", "select", "textarea"].includes(child.type)) {
+        return cloneElement(child, {
+          required: fieldProps.required ?? child.props.required,
+          "aria-invalid": fieldProps["aria-invalid"] ?? child.props["aria-invalid"],
+          "aria-describedby": mergeIds(child.props["aria-describedby"], fieldProps["aria-describedby"]) || undefined,
+        });
+      }
+      return cloneElement(child, {}, applyFieldProps(child.props.children, fieldProps));
+    }
+
+    return cloneElement(child, { fieldProps });
+  });
+}
+
+export function Field({ id, label, required, hint, error, note, group = false, children }) {
+  const generatedId = useId();
+  const errorId = `${generatedId}-error`;
+  const hintId = `${generatedId}-hint`;
+  const describedBy = mergeIds(error && errorId, hint && hintId) || undefined;
+  const fieldProps = {
+    required: required || undefined,
+    "aria-invalid": error ? "true" : undefined,
+    "aria-describedby": describedBy,
+  };
+  const fieldLabel = group ? (
+    <legend className="mb-1.5 block text-sm font-semibold text-navy">
+      {label}
+      {required && <span className="text-red-600"> *</span>}
+    </legend>
+  ) : (
+    <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-navy">
+      {label}
+      {required && <span className="text-red-600"> *</span>}
+    </label>
+  );
+  const controls = applyFieldProps(children, fieldProps);
+
   return (
     <div className={note ? "rounded-xl border border-orange-300 bg-orange-50/60 p-4" : ""}>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-navy">
-        {label}
-        {required && <span className="text-red-600"> *</span>}
-      </label>
-      {children}
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+      {group ? (
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          {fieldLabel}
+          {controls}
+        </fieldset>
+      ) : (
+        <>
+          {fieldLabel}
+          {controls}
+        </>
+      )}
+      {hint && <p id={hintId} className="mt-1 text-xs text-slate-500">{hint}</p>}
       {error && (
-        <p role="alert" className="mt-1 text-xs font-medium text-red-600">
+        <p id={errorId} role="alert" className="mt-1 text-xs font-medium text-red-600">
           {error}
         </p>
       )}
@@ -42,22 +122,25 @@ export function Field({ id, label, required, hint, error, note, children }) {
   );
 }
 
-export function Upload({ files, onChange }) {
+export function Upload({ files, onChange, fieldProps = {} }) {
   const [problems, setProblems] = useState([]);
+  const problemId = useId();
+  const problemIds = problems.map((_, i) => `${problemId}-${i}`);
+  const describedBy = mergeIds(fieldProps["aria-describedby"], ...problemIds) || undefined;
+  const invalid = fieldProps["aria-invalid"] || (problems.length ? "true" : undefined);
 
   const add = (list) => {
     const ok = [];
     const bad = [];
     for (const f of Array.from(list)) {
-      const ext = f.name.split(".").pop().toLowerCase();
-      if (!OK_EXT.includes(ext)) bad.push(`${f.name}: jenis file harus PDF, JPG, atau PNG`);
-      else if (f.size > MAX_MB * 1024 * 1024) bad.push(`${f.name}: ukuran melebihi ${MAX_MB} MB`);
-      else if (!files.some((x) => x.nama === f.name)) ok.push({ nama: f.name, file: f });
+      if (files.some((x) => x.nama === f.name) || ok.some((x) => x.nama === f.name)) continue;
+      const item = { nama: f.name, file: f };
+      const problem = validateAttachments([...files, ...ok, item]);
+      if (problem) bad.push(problem);
+      else ok.push(item);
     }
-    const sisa = Math.max(MAX_FILES - files.length, 0);
-    if (ok.length > sisa) bad.push(`Maksimal ${MAX_FILES} file.`);
     setProblems(bad);
-    if (ok.length) onChange([...files, ...ok.slice(0, sisa)]);
+    if (ok.length) onChange([...files, ...ok]);
   };
 
   return (
@@ -73,21 +156,24 @@ export function Upload({ files, onChange }) {
       >
         <ArrowUpTrayIcon className="h-6 w-6 text-primary" />
         <span className="font-semibold text-navy">Klik untuk memilih file atau seret ke sini</span>
-        <span className="text-xs">PDF, JPG, atau PNG, maksimal {MAX_MB} MB per file (hingga {MAX_FILES} file)</span>
+        <span className="text-xs">PDF, JPG, JPEG, atau PNG, maksimal {MAX_FILES} file, {MAX_MB} MB per file, total {MAX_TOTAL_MB} MB</span>
         <input
           id="lampiran"
           type="file"
           multiple
           accept=".pdf,.jpg,.jpeg,.png"
           className="sr-only"
+          aria-required={fieldProps.required ? "true" : undefined}
+          aria-invalid={invalid}
+          aria-describedby={describedBy}
           onChange={(e) => {
             add(e.target.files);
             e.target.value = "";
           }}
         />
       </label>
-      {problems.map((p) => (
-        <p key={p} role="alert" className="mt-1 text-xs font-medium text-red-600">
+      {problems.map((p, i) => (
+        <p key={problemIds[i]} id={problemIds[i]} role="alert" className="mt-1 text-xs font-medium text-red-600">
           {p}
         </p>
       ))}
@@ -102,7 +188,7 @@ export function Upload({ files, onChange }) {
                 type="button"
                 aria-label={`Hapus ${n.nama}`}
                 onClick={() => onChange(files.filter((x) => x !== n))}
-                className="text-slate-400 hover:text-red-600"
+                className="-mr-1.5 rounded-lg p-1.5 text-slate-500 hover:text-red-600"
               >
                 <XMarkIcon className="h-4 w-4" />
               </button>

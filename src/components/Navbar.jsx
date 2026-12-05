@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Bars3Icon,
@@ -51,8 +51,45 @@ const activeLine =
 
 /* ================= DESKTOP ITEM ================= */
 function DesktopItem({ item, path }) {
+  const [openPath, setOpenPath] = useState(null);
+  const [hoveredPath, setHoveredPath] = useState(null);
+  const submenuId = useId();
+  const containerRef = useRef(null);
+  const toggleBtnRef = useRef(null);
+  const submenuRef = useRef(null);
+
   const active = isActive(item, path);
   const cls = `${linkBase} ${active ? `${activeLine} text-primary` : "text-navy"}`;
+  const open = openPath === path;
+  const hovered = hoveredPath === path;
+  const terbuka = open || hovered;
+
+  useEffect(() => {
+    if (!terbuka) return undefined;
+    const handleOutside = (e) => {
+      if (!containerRef.current?.contains(e.target)) {
+        setOpenPath(null);
+        setHoveredPath(null);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutside);
+    return () => document.removeEventListener("pointerdown", handleOutside);
+  }, [terbuka]);
+
+  useEffect(() => {
+    if (!terbuka) return undefined;
+    const handleEscape = (e) => {
+      if (e.defaultPrevented || e.key !== "Escape") return;
+      e.preventDefault();
+      setOpenPath(null);
+      setHoveredPath(null);
+      if (submenuRef.current?.contains(document.activeElement)) {
+        toggleBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [terbuka]);
 
   if (!item.children) {
     return (
@@ -62,19 +99,58 @@ function DesktopItem({ item, path }) {
     );
   }
 
+  const closeAll = () => {
+    setOpenPath(null);
+    setHoveredPath(null);
+  };
+
+  const handleBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setOpenPath(null);
+    }
+  };
+
   return (
-    <div className="group relative">
-      <Link to={item.href} className={cls}>
+    <div
+      ref={containerRef}
+      className="relative flex items-center"
+      onMouseEnter={() => setHoveredPath(path)}
+      onMouseLeave={() => setHoveredPath(null)}
+      onBlur={handleBlur}
+    >
+      <Link to={item.href} onClick={closeAll} className={cls}>
         {item.label}
-        <ChevronDownIcon className="h-3.5 w-3.5" />
       </Link>
 
-      <div className="invisible absolute left-0 top-full z-50 w-64 translate-y-2 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+      <button
+        ref={toggleBtnRef}
+        type="button"
+        aria-expanded={terbuka}
+        aria-controls={submenuId}
+        aria-label={`Submenu ${item.label}`}
+        onClick={() => setOpenPath((p) => (p === path ? null : path))}
+        className={`-ml-1 rounded-lg p-2 transition-colors hover:bg-blue-50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${          active ? "text-primary" : "text-navy"
+        }`}
+      >
+        <ChevronDownIcon
+          className={`h-3.5 w-3.5 transition-transform duration-200 ${terbuka ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      <div
+        id={submenuId}
+        ref={submenuRef}
+        inert={!terbuka}
+        className={`absolute left-0 top-full z-50 w-64 pt-2 transition-all duration-200 ${
+          terbuka ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"
+        }`}
+      >
         <div className="rounded-xl border border-line bg-white p-2 shadow-xl">
           {item.children.map((child) => (
             <Link
               key={child.href}
               to={child.href}
+              onClick={closeAll}
               className="block rounded-lg px-3 py-2 text-[13px] text-navy hover:bg-blue-50 hover:text-primary"
             >
               {child.label}
@@ -127,11 +203,35 @@ function MobileItem({ item, path, onNavigate }) {
 /* ================= NAVBAR ================= */
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const mobileMenuId = useId();
+  const menuButtonRef = useRef(null);
+  const mobileMenuRef = useRef(null);
   const { pathname: path } = useLocation();
   const { user, dispatch } = useApp();
   const navigate = useNavigate();
   const toast = useToast();
-  const close = () => setOpen(false);
+  const close = () => {
+    if (mobileMenuRef.current?.contains(document.activeElement)) {
+      const menuButton = menuButtonRef.current;
+      if (menuButton?.getClientRects().length) menuButton.focus();
+    }
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setOpen(false);
+      const menuButton = menuButtonRef.current;
+      if (menuButton?.getClientRects().length) menuButton.focus();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const logout = () => {
     close();
@@ -145,7 +245,7 @@ function Navbar() {
     <header className="sticky top-0 z-50 w-full">
       {/* Bar atas: kembali ke website sekolah */}
       <div className="bg-navy">
-        <div className="mx-auto flex max-w-[1440px] justify-end px-4 py-1.5 sm:px-6 lg:px-8">
+        <div className="navbar-topbar-inner mx-auto flex max-w-[1440px] justify-end px-4 py-1.5 sm:px-6 lg:px-8">
           <a
             href={SITE.schoolWebsite}
             className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-100 hover:text-white"
@@ -156,8 +256,8 @@ function Navbar() {
         </div>
       </div>
 
-      <nav className="border-b border-line bg-white shadow-sm">
-        <div className="mx-auto flex min-h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Navigasi utama" className="border-b border-line bg-white shadow-sm">
+        <div className="navbar-main-inner mx-auto flex min-h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Logo + nama */}
           <Link to="/" onClick={close} className="flex min-w-0 items-center gap-3">
 <LogoBar tinggi={36} ringkas className="flex shrink-0" />
@@ -204,10 +304,12 @@ function Navbar() {
             )}
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setOpen(!open)}
               aria-label="Buka/tutup menu"
               aria-expanded={open}
+              aria-controls={mobileMenuId}
               className="rounded-lg p-2 text-navy hover:bg-blue-50 xl:hidden"
             >
               {open ? <XMarkIcon className="h-7 w-7" /> : <Bars3Icon className="h-7 w-7" />}
@@ -217,6 +319,9 @@ function Navbar() {
 
         {/* Menu mobile */}
         <div
+          ref={mobileMenuRef}
+          id={mobileMenuId}
+          inert={!open}
           className={`overflow-hidden border-t border-line bg-white transition-all duration-300 xl:hidden ${
             open ? "max-h-[calc(100vh-110px)] overflow-y-auto" : "max-h-0 border-t-0"
           }`}
