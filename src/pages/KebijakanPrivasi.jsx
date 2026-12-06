@@ -167,7 +167,7 @@ export default function KebijakanPrivasi() {
                 Setelah melewati masa tersebut, file lampiran dapat dihapus melalui mekanisme pembersihan terjadwal. Penghapusan lampiran tidak secara otomatis menghapus data pengajuan dan riwayat statusnya.
               </p>
               <p>
-                Masa penyimpanan data pengajuan, akun, riwayat, log audit, serta salinan cadangan perlu ditetapkan lebih lanjut oleh pihak sekolah.
+                Masa penyimpanan data pengajuan, akun, riwayat, log aktivitas, serta salinan cadangan perlu ditetapkan lebih lanjut oleh pihak sekolah.
               </p>
               <p>
                 <strong>Ketentuan masa penyimpanan final:</strong> [Perlu konfirmasi sekolah dan verifikasi konfigurasi produksi]

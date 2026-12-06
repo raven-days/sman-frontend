@@ -121,7 +121,7 @@ export default function AjukanTamu() {
   const kepala = (
     <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
       <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
-      <Link to="/layanan/administrasi-persuratan" className="hover:text-primary">Administrasi & Persuratan</Link> / {perbaikan ? "Perbaiki pengajuan" : "Ajukan tanpa akun"}
+      <Link to="/layanan/administrasi-persuratan#layanan-umum" className="hover:text-primary">Ajukan Layanan</Link> / {perbaikan ? "Perbaiki pengajuan" : l?.nama || "Tanpa akun"}
     </nav>
   );
 
@@ -144,7 +144,7 @@ export default function AjukanTamu() {
         <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           {l.akses === "login" ? "Layanan ini hanya untuk akun sekolah. Silakan masuk terlebih dulu." : l.instruksi || "Layanan ini memerlukan pemeriksaan langsung oleh sekolah."}
         </p>
-        <Link to={l.akses === "login" ? "/login" : "/layanan/administrasi-persuratan"} className="mt-4 inline-block font-semibold text-primary">
+        <Link to={l.akses === "login" ? "/login" : "/layanan/administrasi-persuratan#layanan-umum"} className="mt-4 inline-block font-semibold text-primary">
           {l.akses === "login" ? "Masuk" : "Kembali"}
         </Link>
       </div>

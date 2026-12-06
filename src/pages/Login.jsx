@@ -6,6 +6,16 @@ import { useApp } from "../context/AppState";
 import { api, setToken, DEMO } from "../lib/api";
 import Captcha from "../components/Captcha";
 
+// Tujuan setelah masuk: kembali ke halaman asal hanya bila peran akun ini boleh membukanya.
+const tujuanSetelahMasuk = (user, dari) => {
+  if (!dari || dari === "/login") return "/akun";
+  const petugas = user.role === "tu";
+  if (dari.startsWith("/admin")) return petugas && user.is_admin ? dari : "/akun";
+  if (dari.startsWith("/tu") || dari.startsWith("/petugas")) return petugas ? dari : "/akun";
+  if (dari.startsWith("/ajukan")) return petugas ? "/akun" : dari;
+  return dari;
+};
+
 /* Ornamen bunga Kawung */
 function MedaliKawung({ className }) {
   return (
@@ -93,8 +103,7 @@ export default function Login() {
   const [kunci, setKunci] = useState(0);
 
   // Setelah masuk, kembali ke halaman yang tadi dituju (kalau ada).
-  if (user) return <Navigate to={state?.from || "/akun"} replace />;
-
+  if (user) return <Navigate to={state?.from || "/akun"} replace />;  if (user) return <Navigate to={tujuanSetelahMasuk(user, state?.from)} replace />;
   const submit = async (e) => {
     e.preventDefault();
     if (!identitas.trim() || !sandi) {

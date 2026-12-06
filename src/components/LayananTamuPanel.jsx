@@ -1,50 +1,75 @@
 import { Link } from "react-router-dom";
-import { ArrowRightIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { useFetch } from "../lib/api";
-import { AKSES } from "../lib/tamu";
+
+const LENCANA = {
+  guest: { teks: "Tanpa akun", cls: "border-green-200 bg-green-50 text-green-700" },
+  login: { teks: "Perlu masuk", cls: "border-blue-200 bg-blue-50 text-blue-700" },
+  manual: { teks: "Datang ke sekolah", cls: "border-amber-200 bg-amber-50 text-amber-800" },
+};
+
+const kartu = "flex h-full flex-col rounded-xl border border-line bg-white p-5";
 
 export default function LayananTamuPanel() {
   const { data, loading, error } = useFetch("/layanan-pengajuan");
-  const list = data?.data ?? [];
+  const daftar = data?.data ?? [];
 
-  if (loading || error || list.length === 0) return null;
+  if (!loading && !error && daftar.length === 0) return null;
 
   return (
-    <section id="layanan-umum" className="rounded-xl border border-line bg-white p-6 sm:p-7">
-      <h2 className="text-xl font-bold text-navy">Layanan untuk umum</h2>
-      <p className="mt-1 text-sm text-slate-600">
-        Siswa, orang tua/wali, alumni, dan pihak luar bisa mengajukan layanan bertanda "Tanpa akun" tanpa membuat akun. Pengajuan akan diperiksa petugas TU.
-      </p>
+    <section id="layanan-umum" className="scroll-mt-28 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="text-2xl font-extrabold text-navy">Layanan untuk umum</h2>
+          <p className="mt-1 max-w-2xl text-sm text-slate-600">
+            Siswa, orang tua/wali, alumni, dan pihak luar bisa mengajukan layanan bertanda "Tanpa akun" tanpa membuat akun.
+            Pengajuan akan diperiksa petugas TU.
+          </p>
+        </div>
+        <Link to="/ajukan" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+          Lihat semua layanan <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        {list.map((l) => {
-          const a = AKSES[l.akses] || AKSES.guest;
+      {loading && <p className="mt-6 text-sm text-slate-500">Memuat layanan...</p>}
+      {error && (
+        <p role="alert" className="mt-6 text-sm text-red-600">
+          Daftar layanan belum bisa dimuat. Muat ulang halaman.
+        </p>
+      )}
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {daftar.map((x) => {
+          const l = LENCANA[x.akses] ?? LENCANA.manual;
           return (
-            <article key={l.id} className="flex flex-col rounded-xl border border-line p-5">
-              <span className={`w-fit rounded-full border px-2.5 py-0.5 text-xs font-semibold ${a.cls}`}>{a.label}</span>
-              <h3 className="mt-3 font-bold text-navy">{l.nama}</h3>
-              {l.deskripsi && <p className="mt-1 text-sm text-slate-600">{l.deskripsi}</p>}
+            <div key={x.slug} className={kartu}>
+              <span className={`w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold ${l.cls}`}>{l.teks}</span>
+              <h3 className="mt-3 text-lg font-bold text-navy">{x.nama}</h3>
+              <p className="mt-1 text-sm text-slate-600">{x.deskripsi}</p>
 
-              {l.akses === "manual" && l.instruksi && (
-                <p className="mt-3 flex gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-                  <InformationCircleIcon className="mt-0.5 h-5 w-5 shrink-0" />
-                  <span>{l.instruksi}</span>
+              {x.akses === "guest" && (
+                <Link
+                  to={`/layanan/pengajuan/${x.slug}`}
+                  className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-primary hover:underline"
+                >
+                  Ajukan tanpa akun <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+              {x.akses === "login" && (
+                <Link
+                  to="/login"
+                  state={{ from: "/ajukan" }}
+                  className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-primary hover:underline"
+                >
+                  Masuk untuk mengajukan <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+              {x.akses === "manual" && (
+                <p className="mt-auto pt-5 text-sm text-amber-900">
+                  {x.instruksi || "Datanglah ke Tata Usaha dengan membawa dokumen asli dan identitas."}
                 </p>
               )}
-
-              <div className="mt-auto pt-4">
-                {l.akses === "guest" && (
-                  <Link to={`/layanan/pengajuan/${l.slug}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                    Ajukan tanpa akun <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                )}
-                {l.akses === "login" && (
-                  <Link to="/login" state={{ from: "/ajukan" }} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                    Masuk untuk mengajukan <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
-            </article>
+            </div>
           );
         })}
       </div>

@@ -81,7 +81,7 @@ const PAGE_TITLES = {
   "/admin": "Dashboard Admin",
   "/admin/akun": "Kelola Akun",
   "/admin/permintaan-reset": "Permintaan Reset Sandi",
-  "/admin/audit": "Log Audit",
+  "/admin/audit": "Log Aktivitas",
   "/tim-pengembang": "Tim Pengembang",
 };
 

@@ -51,14 +51,14 @@ export const SERVICES = [
 ];
 
 export const STEPS = [
-  { n: "01", title: "Masuk ke akun", desc: "Gunakan akun yang dibuat dan dikelola oleh Tata Usaha." },
   {
-    n: "02",
-    title: "Pilih layanan & isi formulir",
-    desc: "Lengkapi data dan unggah dokumen yang diperlukan.",
+    n: "01",
+    title: "Pilih layanan",
+    desc: "Pilih layanan yang dibutuhkan. Sebagian layanan bisa diajukan tanpa akun.",
     to: "/ajukan",
-    linkLabel: "Lihat tampilan formulir",
+    linkLabel: "Lihat semua layanan",
   },
+  { n: "02", title: "Isi formulir", desc: "Lengkapi data dan unggah dokumen yang diperlukan." },
   { n: "03", title: "Pantau status pengajuan", desc: "Lihat perkembangan proses pengajuan Anda." },
   { n: "04", title: "Ambil atau unduh hasil", desc: "Hasil diberikan sesuai ketentuan Tata Usaha." },
 ];

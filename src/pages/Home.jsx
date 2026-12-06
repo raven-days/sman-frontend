@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import {
   ArrowRightIcon,
-  ArrowRightEndOnRectangleIcon,
+  Squares2X2Icon,
   DocumentTextIcon,
   ClockIcon,
   ArrowDownTrayIcon,
@@ -31,7 +31,7 @@ const DEMO_PENGUMUMAN = ANNOUNCEMENTS.map((a) => ({
 }));
 
 const STEP_ICON = [
-  ArrowRightEndOnRectangleIcon,
+  Squares2X2Icon,
   DocumentTextIcon,
   ClockIcon,
   ArrowDownTrayIcon,

@@ -14,7 +14,7 @@ function JumlahAkun({ label, role }) {
 
 const TAUTAN = [
   { to: "/admin/akun", judul: "Kelola Akun", ket: "Tambah, impor, reset sandi, dan atur hak akses" },
-  { to: "/admin/audit", judul: "Log Audit", ket: "Riwayat login dan aksi penting" },
+  { to: "/admin/audit", judul: "Log Aktivitas", ket: "Riwayat login dan aksi penting" },
   { to: "/tu", judul: "Dashboard Staf TU", ket: "SK, pengumuman, pegawai, dan antrian pengajuan" },
 ];
 

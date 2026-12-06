@@ -54,7 +54,7 @@ export default function Akun() {
               >
                 <span>
                   <span className="block font-bold text-navy">Dashboard Admin</span>
-                  <span className="text-sm text-slate-600">Kelola akun dan log audit</span>
+                  <span className="text-sm text-slate-600">Kelola akun dan log aktivitas</span>
                 </span>
                 <ArrowRightIcon className="h-5 w-5 text-primary" />
               </Link>

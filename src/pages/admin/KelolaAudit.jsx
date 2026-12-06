@@ -73,7 +73,7 @@ export default function KelolaAudit() {
 
   return (
     <>
-      <h1 className="text-2xl font-extrabold text-navy">Log Audit</h1>
+      <h1 className="text-2xl font-extrabold text-navy">Log Aktivitas</h1>
       <p className="mt-1 text-sm text-slate-600">Catatan siapa melakukan apa, dan kapan. Data ini tidak bisa diubah dari website.</p>
 
       <div className="mt-5">

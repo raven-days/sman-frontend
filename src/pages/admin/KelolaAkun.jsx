@@ -336,7 +336,7 @@ export default function KelolaAkun() {
                     disabled={form.saya}
                     onChange={(e) => setForm((f) => ({ ...f, is_admin: e.target.checked }))}
                   />
-                  Admin (kelola akun, log audit, dan semua modul)
+                  Admin (kelola akun, log aktivitas, dan semua modul)
                 </label>
                 {form.saya && <p className="mt-1 text-xs text-slate-500">Anda tidak dapat mencabut status admin dari akun sendiri.</p>}
                 <div className="mt-3 grid gap-1.5 border-t border-line pt-3">

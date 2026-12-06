@@ -6,6 +6,7 @@ import {
   ChevronDownIcon,
   ArrowUpRightIcon,
   UserCircleIcon,
+  DocumentPlusIcon,
 } from "@heroicons/react/24/outline";
 
 import { SERVICES } from "../data/content";
@@ -24,6 +25,8 @@ const SITE = {
   schoolWebsite: "https://sman104jakarta.sch.id/",
 };
 
+// Tujuan tombol "Ajukan Layanan" untuk pengunjung yang belum masuk (kartu biru di halaman layanan).
+const ALAMAT_AJUKAN = "/layanan/administrasi-persuratan#layanan-umum";
 
 const MENU = [
   { label: "Beranda", href: "/" },
@@ -278,12 +281,26 @@ function Navbar() {
           </div>
 
           {/* Kanan: akun + hamburger */}
+          {/* Kanan: Ajukan Layanan + akun + hamburger */}
           <div className="flex shrink-0 items-center gap-2">
+            {/* Ajukan Layanan: selalu terlihat. Di ponsel singkat ("Ajukan" + ikon), mulai sm teks penuh. */}
+            {!user && (
+              <Link
+                to={ALAMAT_AJUKAN}
+                aria-label="Ajukan Layanan"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-primary-dark sm:px-4 sm:py-2.5 sm:text-sm"
+              >
+                <DocumentPlusIcon className="h-4 w-4 sm:hidden" aria-hidden="true" />
+                <span className="sm:hidden">Ajukan</span>
+                <span className="hidden sm:inline">Ajukan Layanan</span>
+              </Link>
+            )}
+
             {user ? (
               <>
                 <Link
                   to="/akun"
-                  className="hidden items-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark sm:inline-flex"
+                  className="hidden items-center gap-1.5 rounded-lg border border-primary px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-blue-50 lg:inline-flex"
                 >
                   <UserCircleIcon className="h-5 w-5" />
                   Akun Saya
@@ -291,7 +308,7 @@ function Navbar() {
                 <button
                   type="button"
                   onClick={logout}
-                  className="hidden rounded-lg border border-line px-3 py-2.5 text-sm font-semibold text-navy hover:bg-blue-50 sm:block"
+                  className="hidden rounded-lg border border-line px-3 py-2.5 text-sm font-semibold text-navy hover:bg-blue-50 lg:block"
                 >
                   Keluar
                 </button>
@@ -299,7 +316,7 @@ function Navbar() {
             ) : (
               <Link
                 to="/login"
-                className="hidden rounded-lg bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark sm:block"
+                className="hidden rounded-lg border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-blue-50 lg:block"
               >
                 Masuk
               </Link>
@@ -332,32 +349,46 @@ function Navbar() {
             {MENU.map((item) => (
               <MobileItem key={item.label} item={item} path={path} onNavigate={close} />
             ))}
-            {user ? (
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:hidden">
+
+            {/* Tindakan: Ajukan Layanan tepat di atas Masuk */}
+            <div className="mt-3 flex flex-col gap-2">
+              {!user && (
                 <Link
-                  to="/akun"
+                  to={ALAMAT_AJUKAN}
                   onClick={close}
                   className="rounded-lg bg-primary px-4 py-3 text-center font-semibold text-white hover:bg-primary-dark"
                 >
-                  Akun Saya
+                  Ajukan Layanan
                 </Link>
-                <button
-                  type="button"
-                  onClick={logout}
-                  className="rounded-lg border border-line px-4 py-3 font-semibold text-navy hover:bg-blue-50"
+              )}
+
+              {user ? (
+                <div className="grid grid-cols-2 gap-2 lg:hidden">
+                  <Link
+                    to="/akun"
+                    onClick={close}
+                    className="rounded-lg border border-primary px-4 py-3 text-center font-semibold text-primary hover:bg-blue-50"
+                  >
+                    Akun Saya
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={logout}
+                    className="rounded-lg border border-line px-4 py-3 font-semibold text-navy hover:bg-blue-50"
+                  >
+                    Keluar
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={close}
+                  className="rounded-lg border border-primary px-4 py-3 text-center font-semibold text-primary hover:bg-blue-50 lg:hidden"
                 >
-                  Keluar
-                </button>
-              </div>
-            ) : (
-              <Link
-                to="/login"
-                onClick={close}
-                className="mt-3 rounded-lg bg-primary px-4 py-3 text-center font-semibold text-white hover:bg-primary-dark sm:hidden"
-              >
-                Masuk
-              </Link>
-            )}
+                  Masuk
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </nav>
