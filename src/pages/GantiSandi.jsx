@@ -25,7 +25,6 @@ export default function GantiSandi() {
     setError("");
     if (!form.sandi_lama) return setError(wajib ? "Isi sandi sementara dari Tata Usaha." : "Isi kata sandi lama.");
     if (!sandiKuat(form.sandi_baru)) return setError("Kata sandi baru belum memenuhi semua aturan di bawah kolomnya.");
-      return setError("Kata sandi baru harus mengandung huruf dan angka.");
     if (form.sandi_baru !== form.sandi_baru_confirmation) return setError("Konfirmasi kata sandi tidak sama.");
     try {
       await api("/ganti-sandi", { method: "POST", body: form });
