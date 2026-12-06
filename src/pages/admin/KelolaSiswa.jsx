@@ -163,7 +163,7 @@ export default function KelolaSiswa() {
 
       <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-600">
             <tr>
               <th className="px-4 py-3">NIS</th>
               <th className="px-4 py-3">Nama</th>

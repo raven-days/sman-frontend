@@ -26,6 +26,7 @@ const quick = [
   { label: "Cek Status", to: "/cek-status" },
   { label: "Ajukan Tanpa Akun", to: "/layanan/administrasi-persuratan#layanan-umum" },
   { label: "Kontak", to: "/kontak" },
+  { label: "Kebijakan Privasi", to: "/kebijakan-privasi" },
 ];
 
 const tautan =
@@ -130,9 +131,9 @@ export default function Footer() {
 
         {/* INFORMASI KONTAK */}
         <div className="min-w-0 md:max-w-[34rem] md:justify-self-center">
-          <h3 className="mb-3 font-semibold text-white">
+          <h2 className="mb-3 font-semibold text-white">
             Informasi Kontak
-          </h3>
+          </h2>
 
           <ul className="space-y-2.5">
             {kontak.map(({ icon: Icon, text, href }) => (
@@ -140,7 +141,7 @@ export default function Footer() {
                 key={text}
                 className="flex items-start gap-2.5 leading-5"
               >
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#ffc928]" />
+                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#ffc928]" aria-hidden="true" />
 
                 {href ? (
                   <a href={href} className={tautan}>
@@ -158,9 +159,9 @@ export default function Footer() {
 
         {/* TAUTAN CEPAT */}
         <nav aria-label="Tautan cepat" className="min-w-0">
-          <h3 className="mb-3 font-semibold text-white">
+          <h2 className="mb-3 font-semibold text-white">
             Tautan Cepat
-          </h3>
+          </h2>
 
           <ul className="space-y-2">
             {quick.map((q) => (

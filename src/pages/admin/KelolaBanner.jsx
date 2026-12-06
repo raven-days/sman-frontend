@@ -212,7 +212,7 @@ export default function KelolaBanner() {
 
       <ul className="mt-6 space-y-3">
         {daftar.map((b, i) => (
-          <li key={b.id} className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-white p-3 sm:flex-nowrap">
+          <li key={b.id} className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-white p-3 lg:flex-nowrap">
             <img src={b.gambar} alt="" className="aspect-[8/3] w-full rounded-lg bg-surface object-cover sm:w-56 sm:shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold text-navy">

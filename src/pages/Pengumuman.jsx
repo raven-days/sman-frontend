@@ -12,7 +12,7 @@ export default function Pengumuman() {
   const daftar = DEMO ? DEMO_LIST : data ?? [];
   return (
     <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/" className="hover:text-primary">Beranda</Link> / Pengumuman
       </nav>
       <h1 className="mt-3 text-3xl font-extrabold text-navy">Pengumuman</h1>

@@ -33,7 +33,7 @@ export default function AjukanTamu() {
   const [hasil, setHasil] = useState(null);
 
   const l = data?.data;
-  const batas = data?.batas || { maks_file: 3, maks_mb: 5, maks_total_mb: 15 };
+  const batas = data?.batas ?? { maks_file: 5, maks_mb: 2, maks_total_mb: 10 };
   const adaLampiranLama = !!perbaikan && perbaikan.jumlah_lampiran > 0;
 
   const ubah = (k) => (e) => {
@@ -48,7 +48,7 @@ export default function AjukanTamu() {
     let pesan = "";
     const gabung = [...files];
     for (const x of baru) {
-      if (!["image/jpeg", "image/png"].includes(x.type)) { pesan = "Hanya file JPG atau PNG yang diterima."; continue; }
+      if (!["application/pdf", "image/jpeg", "image/png"].includes(x.type)) { pesan = "Hanya file PDF, JPG, atau PNG yang diterima."; continue; }
       if (x.size > batas.maks_mb * 1024 * 1024) { pesan = `Ukuran satu file maksimal ${batas.maks_mb} MB.`; continue; }
       if (gabung.length >= batas.maks_file) { pesan = `Maksimal ${batas.maks_file} file.`; continue; }
       gabung.push(x);
@@ -119,7 +119,7 @@ export default function AjukanTamu() {
   };
 
   const kepala = (
-    <nav className="text-xs text-slate-500">
+    <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
       <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
       <Link to="/layanan/administrasi-persuratan" className="hover:text-primary">Administrasi & Persuratan</Link> / {perbaikan ? "Perbaiki pengajuan" : "Ajukan tanpa akun"}
     </nav>
@@ -224,7 +224,7 @@ export default function AjukanTamu() {
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
             {(l.syarat || "").split("\n").filter(Boolean).map((s) => <li key={s}>{s}</li>)}
             <li>Pengajuan tanpa akun <b>belum terverifikasi</b> sampai diperiksa petugas TU. Surat tidak dibuat sebelum itu.</li>
-            <li>Lampiran hanya JPG atau PNG, maksimal {batas.maks_file} file, {batas.maks_mb} MB per file, total {batas.maks_total_mb} MB. PDF tidak diterima.</li>
+            <li>Lampiran PDF, JPG, atau PNG, maksimal {batas.maks_file} file, {batas.maks_mb} MB per file, total {batas.maks_total_mb} MB.</li>
             <li>Data dipakai hanya untuk memproses pengajuan. Lampiran dihapus otomatis setelah masa simpan berakhir.</li>
           </ul>
           <label className="mt-4 flex cursor-pointer items-start gap-2 text-sm">
@@ -273,10 +273,10 @@ export default function AjukanTamu() {
             hint={
               adaLampiranLama
                 ? `Sudah ada ${perbaikan.jumlah_lampiran} dokumen terunggah. Pilih file baru hanya jika ingin menggantinya (semua dokumen lama akan diganti).`
-                : `JPG atau PNG. Maks ${batas.maks_file} file, ${batas.maks_mb} MB per file.`
+                : `PDF, JPG, atau PNG. Maks ${batas.maks_file} file, ${batas.maks_mb} MB per file.`
             }
           >
-            {(p) => <input {...p} type="file" multiple accept="image/jpeg,image/png" onChange={pilihFile} className="block w-full text-sm" />}
+            {(p) => <input {...p} type="file" multiple accept="application/pdf,.jpg,.jpeg,.png,image/jpeg,image/png" onChange={pilihFile} className="block w-full text-sm" />}
           </Field>
           {files.length > 0 && (
             <ul className="space-y-1.5 text-sm">

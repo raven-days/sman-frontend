@@ -143,14 +143,14 @@ export default function KelolaPegawai() {
               type="button"
               aria-selected={tab === t.id}
               onClick={() => { setTab(t.id); setQ(""); }}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${tab === t.id ? "bg-white text-primary shadow-sm" : "text-slate-500 hover:text-navy"}`}
+              className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${tab === t.id ? "bg-white text-primary shadow-sm" : "text-slate-600 hover:text-navy"}`}
             >
-              {t.label} <span className="text-xs font-normal text-slate-400">({data[t.id]?.length ?? 0})</span>
+              {t.label} <span className="text-xs font-normal text-slate-600">({data[t.id]?.length ?? 0})</span>
             </button>
           ))}
         </div>
         <div className="relative min-w-[220px] flex-1 sm:max-w-sm">
-          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-600" />
           <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari nama atau jabatan" placeholder="Cari nama atau jabatan"
             className="h-11 w-full rounded-lg border border-line pl-10 pr-4 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
         </div>
@@ -158,7 +158,7 @@ export default function KelolaPegawai() {
 
       <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-600">
             <tr>
               <th className="w-14 px-4 py-3">No.</th>
               <th className="px-4 py-3">Nama</th>

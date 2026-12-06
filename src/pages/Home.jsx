@@ -113,7 +113,7 @@ export default function Home() {
 
                 <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-primary">
                   Selengkapnya
-                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </Link>
             </Reveal>
@@ -150,7 +150,7 @@ export default function Home() {
                   className="text-center"
                 >
                   <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-7 w-7" aria-hidden="true" />
 
                     <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-accent text-[11px] font-bold">
                       {st.n}
@@ -171,7 +171,7 @@ export default function Home() {
                       className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
                     >
                       {st.linkLabel}
-                      <ArrowRightIcon className="h-4 w-4" />
+                      <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   )}
                 </Reveal>
@@ -198,7 +198,7 @@ export default function Home() {
               className="inline-flex items-center gap-1 text-sm font-semibold text-primary"
             >
               Lihat semua
-              <ArrowRightIcon className="h-4 w-4" />
+              <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </Reveal>
@@ -230,11 +230,11 @@ export default function Home() {
       {daftarFaq.length > 0 && (
         <section className="bg-surface">
           <div className="mx-auto max-w-[900px] px-5 py-16 sm:px-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-primary">Pertanyaan umum</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary-dark">Pertanyaan umum</p>
             <div className="mt-2 flex items-end justify-between gap-3">
               <h2 className="text-2xl font-bold text-navy sm:text-3xl">Sering Ditanyakan</h2>
-              <Link to="/kontak" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                Lihat semua <ArrowRightIcon className="h-4 w-4" />
+              <Link to="/kontak" className="inline-flex items-center gap-1 text-sm font-semibold text-primary-dark">
+                Lihat semua <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
             <div className="mt-8">
@@ -253,7 +253,7 @@ export default function Home() {
         >
           <div className="flex flex-1 items-center gap-4 text-white">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20">
-              <MagnifyingGlassIcon className="h-6 w-6" />
+              <MagnifyingGlassIcon className="h-6 w-6" aria-hidden="true" />
             </span>
 
             <div>
@@ -277,7 +277,7 @@ export default function Home() {
 
           <button
             type="submit"
-            className="press h-12 rounded-lg bg-accent px-7 text-sm font-semibold text-white hover:brightness-110"
+            className="press h-12 rounded-lg bg-orange-700 px-7 text-sm font-semibold text-white hover:brightness-110"
           >
             Cek Status
           </button>

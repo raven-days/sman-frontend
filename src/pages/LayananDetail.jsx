@@ -30,7 +30,7 @@ export default function LayananDetail() {
 
   return (
     <div className="mx-auto max-w-[900px] px-5 py-14 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
         <Link to="/layanan" className="hover:text-primary">Layanan</Link> / {s.title}
       </nav>
@@ -84,7 +84,7 @@ export default function LayananDetail() {
                     {r.label}
                     {user?.role === r.id && <span className="ml-2 text-xs font-normal text-primary">(akun Anda)</span>}
                   </th>
-                  <td className={`px-3 py-2.5 ${r.text ? "text-slate-700" : "text-slate-400"}`}>{r.text || "Tidak tersedia"}</td>
+                  <td className={`px-3 py-2.5 ${r.text ? "text-slate-700" : "text-slate-600"}`}>{r.text || "Tidak tersedia"}</td>
                 </tr>
               ))}
             </tbody>

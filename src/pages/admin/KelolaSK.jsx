@@ -164,7 +164,7 @@ export default function KelolaSK() {
             role="tab"
             aria-selected={jenis === k}
             onClick={() => setJenis(k)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${jenis === k ? "bg-white text-navy shadow-sm" : "text-slate-500 hover:text-navy"}`}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${jenis === k ? "bg-white text-navy shadow-sm" : "text-slate-600 hover:text-navy"}`}
           >
             {t.judul}
           </button>
@@ -180,7 +180,7 @@ export default function KelolaSK() {
 
       <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full min-w-[860px] text-left text-sm">
-          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-600">
             <tr>
               <th className="px-4 py-3">{L.nomor}</th>
               <th className="px-4 py-3">Tentang</th>
@@ -202,7 +202,7 @@ export default function KelolaSK() {
                 <td className="px-4 py-3">{s.bidang || "-"}</td>
                 <td className="px-4 py-3">{s.tahun}</td>
                 <td className="px-4 py-3">
-                  {s.file ? <button type="button" onClick={() => bukaPdf(s.file)} className="font-semibold text-primary">Lihat PDF</button> : <span className="text-xs text-slate-400">Belum ada</span>}
+                  {s.file ? <button type="button" onClick={() => bukaPdf(s.file)} className="font-semibold text-primary">Lihat PDF</button> : <span className="text-xs text-slate-500">Belum ada</span>}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-1">

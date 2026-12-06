@@ -8,6 +8,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 const ToastCtx = createContext(null);
+const TOAST_ANNOUNCEMENT_EVENT = "sman:toast-announcement";
 
 const DURASI = { success: 4000, info: 5000, warning: 6500, error: 8000, loading: 0 };
 const MAKS = 4;
@@ -100,6 +101,13 @@ export function ToastProvider({ children }) {
     (type, message, id) => {
       const msg = String(message || "").trim();
       if (!msg) return null;
+      if (typeof document !== "undefined") {
+        document.dispatchEvent(
+          new CustomEvent(TOAST_ANNOUNCEMENT_EVENT, {
+            detail: { message: msg, type },
+          })
+        );
+      }
       // Pesan yang sama yang masih tampil tidak ditumpuk, cukup diperpanjang.
       const lama =
         id != null

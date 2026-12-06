@@ -52,7 +52,7 @@ export default function Timeline({ history, status, showDetail = true }) {
             {history.length + i < total - 1 && <span className="my-1 w-0.5 flex-1 bg-line" />}
           </div>
           <div className="pb-6">
-            <p className="text-sm font-semibold text-slate-400">{LABEL_ALUR[p] || p}</p>
+            <p className="text-sm font-semibold text-slate-500">{LABEL_ALUR[p] || p}</p>
           </div>
         </li>
       ))}

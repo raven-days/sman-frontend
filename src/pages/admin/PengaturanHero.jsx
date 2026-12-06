@@ -96,7 +96,7 @@ export default function PengaturanHero() {
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <fieldset>
             <legend className="mb-1.5 text-sm font-semibold text-navy">Warna latar</legend>
             <div className="flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export default function PengaturanHero() {
                   aria-pressed={warna === id}
                   onClick={() => setWarna(id)}
                   className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                    warna === id ? "border-primary bg-blue-50 text-primary" : "border-line text-navy hover:bg-surface"
+                    warna === id ? "border-primary bg-blue-50 text-primary-dark" : "border-line text-navy hover:bg-surface"
                   }`}
                 >
                   <span className="h-4 w-4 rounded-full border border-black/10" style={{ background: w.contoh }} />

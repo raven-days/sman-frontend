@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>http://localhost:5173/</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:5173/layanan</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:5173/layanan/kepegawaian</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:5173/layanan/aset</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:5173/layanan/anggaran</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:5173/layanan/administrasi-persuratan</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:5173/layanan/kebersihan-keamanan</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:5173/pengumuman</loc>
+  </url>
+
+  <url>
+    <loc>http://localhost:5173/kontak</loc>
+  </url>
+
+</urlset>

@@ -144,7 +144,7 @@ export default function KelolaLayanan() {
 
       <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-600">
             <tr>
               <th className="w-14 px-4 py-3">Urut</th>
               <th className="px-4 py-3">Layanan</th>
@@ -155,7 +155,7 @@ export default function KelolaLayanan() {
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            {loading && <tr><td colSpan={6} className="px-4 py-10 text-center text-slate-500">Memuat data...</td></tr>}
+            {loading && <tr><td colSpan={6} className="px-4 py-10 text-center text-slate-600">Memuat data...</td></tr>}
             {!loading && !error && rows.length === 0 && <tr><td colSpan={6} className="px-4 py-10 text-center text-slate-500">Belum ada layanan.</td></tr>}
             {rows.map((d) => {
               const a = AKSES[d.akses] || AKSES.guest;
@@ -163,9 +163,9 @@ export default function KelolaLayanan() {
                 <tr key={d.id}>
                   <td className="px-4 py-3 text-slate-500">{d.urutan}</td>
                   <td className="px-4 py-3 font-semibold text-navy">{d.nama}</td>
-                  <td className="px-4 py-3"><span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${a.cls}`}>{a.label}</span></td>
+                  <td className="px-4 py-3"><span className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${a.cls}`}>{a.label}</span></td>
                   <td className="px-4 py-3">{d.akses === "guest" ? (d.wajib_lampiran ? "Wajib" : "Opsional") : "-"}</td>
-                  <td className="px-4 py-3">{d.aktif ? <span className="text-green-700">Aktif</span> : <span className="text-slate-400">Nonaktif</span>}</td>
+                  <td className="px-4 py-3">{d.aktif ? <span className="text-green-700">Aktif</span> : <span className="text-slate-500">Nonaktif</span>}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">
                       <button type="button" aria-label={`Ubah ${d.nama}`} onClick={() => bukaForm({ ...d, deskripsi: d.deskripsi ?? "", syarat: d.syarat ?? "", instruksi: d.instruksi ?? "" })} className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-blue-50 hover:text-primary">

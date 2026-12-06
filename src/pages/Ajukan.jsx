@@ -6,6 +6,7 @@ import { useApp, EMPTY_DRAFT } from "../context/AppState";
 import { api } from "../lib/api";
 import { useUnsavedChanges } from "../lib/useUnsaved";
 import FormGuru, { validateGuru, barisData, dataSiap, tambahData } from "../components/FormGuru";
+import { validate as validateRequest } from "../components/RequestForm";
 
 const STEPS = ["Pilih Layanan", "Isi Formulir", "Konfirmasi"];
 
@@ -32,6 +33,7 @@ const daftarJenis = JENIS_FORM[peran];
       return setStep(1);
     }
     const e = validateGuru(draft, peran);
+    Object.assign(e, validateRequest({ lampiran: draft.lampiran }, { attachmentsOnly: true }));
     setErrors(e);
     if (Object.keys(e).length === 0) setStep(2);
   };
@@ -39,6 +41,12 @@ const daftarJenis = JENIS_FORM[peran];
   const submit = async () => {
   if (!user) return navigate("/login", { state: { from: "/ajukan" } });
   if (user.role === "tu") return setSendErr("Akun petugas TU tidak dapat mengajukan layanan.");
+  const attachmentErrors = validateRequest({ lampiran: draft.lampiran }, { attachmentsOnly: true });
+  if (Object.keys(attachmentErrors).length) {
+    setErrors((previous) => ({ ...previous, ...attachmentErrors }));
+    setStep(1);
+    return;
+  }
   if (!agree) return setAgreeErr("Centang pernyataan di atas sebelum mengirim.");
   setSending(true);
   setSendErr("");
@@ -59,7 +67,7 @@ tambahData(fd, dataSiap(draft.jenis, draft.data));
 
   return (
     <div className="mx-auto max-w-[760px] px-5 py-12 sm:px-8">
-      <nav className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <Link to="/" className="hover:text-primary">Beranda</Link> /{" "}
         <Link to="/layanan/administrasi-persuratan" className="hover:text-primary">Administrasi & Persuratan</Link> / Ajukan
       </nav>
@@ -77,12 +85,12 @@ tambahData(fd, dataSiap(draft.jenis, draft.data));
           <li key={s} className="flex flex-1 items-center gap-2">
             <span
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                i < step ? "bg-green-600 text-white" : i === step ? "bg-primary text-white" : "bg-surface text-slate-400"
+                i < step ? "bg-green-600 text-white" : i === step ? "bg-primary text-white" : "bg-surface text-slate-600"
               }`}
             >
               {i < step ? <CheckIcon className="h-4 w-4" /> : i + 1}
             </span>
-            <span className={`hidden font-semibold sm:inline ${i === step ? "text-navy" : "text-slate-400"}`}>{s}</span>
+            <span className={`hidden font-semibold sm:inline ${i === step ? "text-navy" : "text-slate-600"}`}>{s}</span>
             {i < STEPS.length - 1 && <span className="h-px flex-1 bg-line" />}
           </li>
         ))}

@@ -51,7 +51,7 @@ export function SandiUlangProvider({ children }) {
     <>
       {children}
       {buka && (
-        <Modal title="Konfirmasi kata sandi" onClose={() => !loading && selesai(false)}>
+        <Modal title="Konfirmasi kata sandi" locked={loading} onClose={() => !loading && selesai(false)}>
           <form onSubmit={kirim} noValidate>
             <p className="text-sm leading-6 text-slate-700">
               Tindakan ini sensitif. Masukkan kata sandi akun Anda untuk melanjutkan. Setelah dikonfirmasi, Anda tidak

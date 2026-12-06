@@ -15,6 +15,11 @@ export const setToken = (t) => {
   } catch { /* abaikan */ }
 };
 
+const authHeader = (token) => (token ? { Authorization: `Bearer ${token}` } : {});
+const beriTahuSesiBerakhir = (res, token) => {
+  if (res.status === 401 && token) window.dispatchEvent(new Event("sman:unauthorized"));
+};
+
 // Penanya kata sandi: didaftarkan oleh SandiUlangProvider (lihat context/SandiUlang.jsx).
 let penanyaSandi = null;
 export const daftarkanPenanyaSandi = (fn) => { penanyaSandi = fn; };
@@ -27,7 +32,7 @@ export async function api(path, { method = "GET", body } = {}, sudahUlang = fals
     headers: {
       Accept: "application/json",
       ...(body && !isForm ? { "Content-Type": "application/json" } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...authHeader(token),
     },
     body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
   });
@@ -41,7 +46,7 @@ export async function api(path, { method = "GET", body } = {}, sudahUlang = fals
       throw batal;
     }
     // Token kedaluwarsa/dicabut/akun nonaktif: beri tahu aplikasi agar keluar otomatis.
-    if (res.status === 401 && token) window.dispatchEvent(new Event("sman:unauthorized"));
+    beriTahuSesiBerakhir(res, token);
     const err = new Error(data?.message || `Permintaan gagal (${res.status})`);
     err.status = res.status;
     err.errors = data?.errors;
@@ -63,15 +68,77 @@ export function useFetch(path) {
   return path ? state : { data: null, loading: false, error: null };
 }
 
+const lampiranViewer = new Map();
+let pemeriksaViewer = null;
+let pendengarPageHideTerpasang = false;
+
+function pantauViewer() {
+  if (pemeriksaViewer !== null) return;
+
+  pemeriksaViewer = window.setInterval(() => {
+    for (const [win, url] of lampiranViewer) {
+      if (!win.closed) continue;
+      URL.revokeObjectURL(url);
+      lampiranViewer.delete(win);
+    }
+
+    if (lampiranViewer.size === 0) {
+      window.clearInterval(pemeriksaViewer);
+      pemeriksaViewer = null;
+    }
+  }, 1000);
+
+  if (!pendengarPageHideTerpasang) {
+    window.addEventListener("pagehide", (event) => {
+      if (event.persisted) return;
+      if (pemeriksaViewer !== null) window.clearInterval(pemeriksaViewer);
+      pemeriksaViewer = null;
+      lampiranViewer.clear();
+    });
+    pendengarPageHideTerpasang = true;
+  }
+}
+
+function tampilkanBlobDiViewer(win, blob) {
+  let url;
+  try {
+    const doc = win.document;
+    url = win.URL.createObjectURL(blob);
+    doc.title = "Lampiran";
+    doc.documentElement.style.height = "100%";
+    doc.body.style.cssText = "height:100%;margin:0";
+
+    const frame = doc.createElement("iframe");
+    frame.title = "Lampiran";
+    frame.src = url;
+    frame.style.cssText = "display:block;width:100%;height:100%;border:0";
+    doc.body.replaceChildren(frame);
+
+    lampiranViewer.set(win, url);
+    pantauViewer();
+  } catch (error) {
+    if (url) URL.revokeObjectURL(url);
+    win.close();
+    throw error;
+  }
+}
+
 // Buka file lampiran yang dilindungi login (token dikirim lewat header).
 export async function bukaLampiran(path) {
   const win = window.open("", "_blank");
+  const token = getToken();
   try {
-    const res = await fetch(API_URL + path, { headers: { Authorization: `Bearer ${getToken()}` } });
-    if (!res.ok) throw new Error("File tidak dapat dibuka.");
-    const url = URL.createObjectURL(await res.blob());
-    if (win) win.location.href = url;
-    else window.location.href = url;
+    if (!win) throw new Error("Popup diblokir. Izinkan popup untuk membuka lampiran.");
+    const res = await fetch(API_URL + path, { headers: authHeader(token) });
+    if (!res.ok) {
+      beriTahuSesiBerakhir(res, token);
+      const data = await res.json().catch(() => null);
+      const err = new Error(data?.message || "File tidak dapat dibuka.");
+      err.status = res.status;
+      throw err;
+    }
+    const blob = await res.blob();
+    tampilkanBlobDiViewer(win, blob);
   } catch (e) {
     if (win) win.close();
     throw e;

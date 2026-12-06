@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownTrayIcon, LockClosedIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useApp } from "../context/AppState";
@@ -29,12 +29,25 @@ function Daftar({ jenis }) {
   );
 
   const buka = (path) => bukaLampiran(path).catch((e) => toast.galat(e));
+  const [statusCari, setStatusCari] = useState("");
+  const sudahFilter = !!(q.trim() || bidang || tahun);
+
+  useEffect(() => {
+    if (loading || error || !sudahFilter) return undefined;
+    const t = setTimeout(() => {
+      setStatusCari(rows.length === 0 ? "Tidak ada dokumen yang cocok." : `Menampilkan ${rows.length} dokumen.`);
+    }, 450);
+    return () => clearTimeout(t);
+  }, [loading, error, sudahFilter, rows.length]);
 
   return (
     <>
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {sudahFilter ? statusCari : ""}
+      </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -59,7 +72,7 @@ function Daftar({ jenis }) {
       {!loading && !error && (
         <div className="mt-5 overflow-x-auto rounded-xl border border-line">
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="bg-surface text-xs uppercase tracking-wide text-slate-500">
+            <thead className="bg-surface text-xs uppercase tracking-wide text-slate-600">
               <tr>
                 <th className="w-14 px-4 py-3">No.</th>
                 <th className="px-4 py-3">{TAB[jenis].nomor}</th>
@@ -85,10 +98,10 @@ function Daftar({ jenis }) {
                   <td className="px-4 py-3 text-right">
                     {s.file ? (
                       <button type="button" onClick={() => buka(s.file)} className="inline-flex items-center gap-1 font-semibold text-primary">
-                        <ArrowDownTrayIcon className="h-4 w-4" /> Buka
+                        <ArrowDownTrayIcon className="h-4 w-4" aria-hidden="true" /> Buka
                       </button>
                     ) : (
-                      <span className="text-xs text-slate-400">Belum tersedia</span>
+                      <span className="text-xs text-slate-500">Belum tersedia</span>
                     )}
                   </td>
                 </tr>
@@ -113,7 +126,7 @@ export default function DokumenPanel() {
 
       {!user ? (
         <div className="flex flex-col items-center px-6 py-12 text-center">
-          <LockClosedIcon className="h-9 w-9 text-slate-400" />
+          <LockClosedIcon className="h-9 w-9 text-slate-400" aria-hidden="true" />
           <p className="mt-4 max-w-md text-slate-700">Dokumen SK dan SOP hanya dapat dilihat oleh akun yang sudah masuk.</p>
           <Link
             to="/login"
@@ -133,7 +146,7 @@ export default function DokumenPanel() {
                 role="tab"
                 aria-selected={jenis === k}
                 onClick={() => setJenis(k)}
-                className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${jenis === k ? "bg-white text-navy shadow-sm" : "text-slate-500 hover:text-navy"}`}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${jenis === k ? "bg-white text-navy shadow-sm" : "text-slate-600 hover:text-navy"}`}
               >
                 {t.label}
               </button>

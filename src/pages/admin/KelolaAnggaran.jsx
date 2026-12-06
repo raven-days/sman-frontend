@@ -172,7 +172,7 @@ export default function KelolaAnggaran() {
             role="tab"
             aria-selected={kategori === k}
             onClick={() => setKategori(k)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${kategori === k ? "bg-white text-navy shadow-sm" : "text-slate-500 hover:text-navy"}`}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${kategori === k ? "bg-white text-navy shadow-sm" : "text-slate-600 hover:text-navy"}`}
           >
             {t.label}
           </button>
@@ -188,7 +188,7 @@ export default function KelolaAnggaran() {
 
       <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full min-w-[820px] text-left text-sm">
-          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-surface text-xs uppercase tracking-wide text-slate-600">
             <tr>
               <th className="px-4 py-3">{lap ? "Laporan" : "Nomor / Tentang"}</th>
               <th className="px-4 py-3">{lap ? "Triwulan" : "Sumber dana"}</th>
@@ -219,7 +219,7 @@ export default function KelolaAnggaran() {
                   )}
                 </td>
                 <td className="px-4 py-3">
-                  {d.file ? <button type="button" onClick={() => bukaPdf(d.file)} className="font-semibold text-primary">Lihat PDF</button> : <span className="text-xs text-slate-400">Belum ada</span>}
+                  {d.file ? <button type="button" onClick={() => bukaPdf(d.file)} className="font-semibold text-primary">Lihat PDF</button> : <span className="text-xs text-slate-500">Belum ada</span>}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-1">

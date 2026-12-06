@@ -75,6 +75,8 @@ export default function ImporAkun({ onClose, onSelesai }) {
       <Modal
         title="Hasil impor akun"
         onClose={() => {}}
+        closeOnEscape={false}
+        closeOnBackdrop={false}
         footer={
           <button type="button" onClick={onClose} className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark">
             Saya sudah menyimpan sandi
@@ -129,7 +131,7 @@ export default function ImporAkun({ onClose, onSelesai }) {
   }
 
   return (
-    <Modal title="Impor akun dari file" onClose={uploading ? () => {} : onClose}>
+    <Modal title="Impor akun dari file" locked={uploading} onClose={uploading ? () => {} : onClose}>
       <div className="space-y-3 text-sm text-slate-700">
         <p>
           Unggah file <b>.xlsx</b> atau <b>.csv</b> dengan tiga kolom: <b>NAMA</b>, <b>USERNAME</b>, <b>PERAN</b> (isi <code>siswa</code>, <code>guru</code>, atau <code>tu</code>). Staf TU hasil impor hanya mendapat izin antrian pengajuan dan bukan admin. Maksimal 100 akun per impor.       
