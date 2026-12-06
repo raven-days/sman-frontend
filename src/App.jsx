@@ -82,6 +82,7 @@ const PAGE_TITLES = {
   "/admin/akun": "Kelola Akun",
   "/admin/permintaan-reset": "Permintaan Reset Sandi",
   "/admin/audit": "Log Audit",
+  "/tim-pengembang": "Tim Pengembang",
 };
 
 function getPageTitle(pathname) {

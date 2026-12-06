@@ -21,7 +21,7 @@ const SITE = {
   name: "LASempat",
   school: "Layanan Tata Usaha SMAN 104 Jakarta",
   // Ganti dengan alamat website sekolah yang sebenarnya
-  schoolWebsite: "#",
+  schoolWebsite: "https://sman104jakarta.sch.id/",
 };
 
 
@@ -248,6 +248,8 @@ function Navbar() {
         <div className="navbar-topbar-inner mx-auto flex max-w-[1440px] justify-end px-4 py-1.5 sm:px-6 lg:px-8">
           <a
             href={SITE.schoolWebsite}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-100 hover:text-white"
           >
             Kembali ke Website Sekolah

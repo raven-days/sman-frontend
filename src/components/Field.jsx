@@ -29,7 +29,12 @@ export default function Field({ label, required, error, hint, className = "", ch
     <div className={className}>
       <label htmlFor={id} className="mb-1 block text-sm font-semibold text-navy">
         {label}
-        {required && <span aria-hidden="true" className="text-red-600"> *</span>}
+        {required && (
+          <span className="ml-1 whitespace-nowrap">
+            <span aria-hidden="true" className="text-red-600">*</span>
+            <span className="ml-1 text-xs font-medium text-red-600">wajib</span>
+          </span>
+        )}
       </label>
       {children(props)}
       {hint && !error && <p id={hintId} className="mt-1 text-xs text-slate-500">{hint}</p>}

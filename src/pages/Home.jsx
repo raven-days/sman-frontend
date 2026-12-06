@@ -21,6 +21,7 @@ import { DaftarKartuSkeleton } from "../components/Skeleton";
 import { useFetch, DEMO } from "../lib/api";
 import HeroUtama from "../components/HeroUtama";
 import FaqAccordion from "../components/FaqAccordion";
+import PengunjungCounter from "../components/PengunjungCounter";
 
 const DEMO_PENGUMUMAN = ANNOUNCEMENTS.map((a) => ({
   judul: a.title,
@@ -283,6 +284,7 @@ export default function Home() {
           </button>
         </Reveal>
       </section>
+      <PengunjungCounter />
     </>
   );
 }

@@ -80,6 +80,21 @@ export default function Footer() {
 
   const hakCipta = (
     <>
+
+          <p className="max-w-3xl text-xs leading-relaxed text-blue-100/80">
+            LASempat adalah <strong className="font-semibold text-white">website pendukung</strong> untuk layanan Tata Usaha
+            SMA Negeri 104 Jakarta, bukan website resmi sekolah. Informasi resmi sekolah ada di{" "}
+            <a
+              href="https://sman104jakarta.sch.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white underline underline-offset-2 hover:text-blue-100"
+            >
+              sman104jakarta.sch.id
+            </a>
+            .
+          </p>
+
       <span>© 2026 SMA Negeri 104 Jakarta. Hak cipta dilindungi.</span>
 
       <span className="text-[11px] text-white/60">

@@ -4,6 +4,8 @@ import { api } from "../lib/api";
 import { useApp } from "../context/AppState";
 import { useToast } from "../context/Toast";
 import { useSubmit } from "../lib/useSubmit";
+import AturanSandi from "../components/AturanSandi";
+import { sandiKuat } from "../lib/sandi";
 
 const inputCls =
   "h-12 w-full rounded-lg border border-line px-4 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
@@ -22,8 +24,7 @@ export default function GantiSandi() {
     e.preventDefault();
     setError("");
     if (!form.sandi_lama) return setError(wajib ? "Isi sandi sementara dari Tata Usaha." : "Isi kata sandi lama.");
-    if (form.sandi_baru.length < 8) return setError("Kata sandi baru minimal 8 karakter.");
-    if (!/[A-Za-z]/.test(form.sandi_baru) || !/\d/.test(form.sandi_baru))
+    if (!sandiKuat(form.sandi_baru)) return setError("Kata sandi baru belum memenuhi semua aturan di bawah kolomnya.");
       return setError("Kata sandi baru harus mengandung huruf dan angka.");
     if (form.sandi_baru !== form.sandi_baru_confirmation) return setError("Konfirmasi kata sandi tidak sama.");
     try {
@@ -50,7 +51,7 @@ export default function GantiSandi() {
         </p>
       ) : (
         <p className="mt-1 text-sm text-slate-600">
-          Minimal 8 karakter, mengandung huruf dan angka. Perangkat lain akan otomatis keluar.
+          Gunakan kata sandi yang kuat. Perangkat lain akan otomatis keluar.
         </p>
       )}
       <form onSubmit={simpan} className="mt-7 space-y-5" noValidate>
@@ -67,6 +68,7 @@ export default function GantiSandi() {
         <div>
           <label htmlFor="sandi_baru_confirmation" className="mb-1.5 block text-sm font-semibold text-navy">Ulangi kata sandi baru</label>
           <input id="sandi_baru_confirmation" type="password" autoComplete="new-password" value={form.sandi_baru_confirmation} onChange={ubah("sandi_baru_confirmation")} className={inputCls} />
+          <AturanSandi sandi={form.sandi_baru} />
         </div>
         {error && (
           <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>

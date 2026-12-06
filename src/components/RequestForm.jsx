@@ -81,12 +81,22 @@ export function Field({ id, label, required, hint, error, note, group = false, c
   const fieldLabel = group ? (
     <legend className="mb-1.5 block text-sm font-semibold text-navy">
       {label}
-      {required && <span className="text-red-600"> *</span>}
+        {required && (
+          <span className="ml-1 whitespace-nowrap">
+            <span aria-hidden="true" className="text-red-600">*</span>
+            <span className="ml-1 text-xs font-medium text-red-600">wajib</span>
+          </span>
+        )}
     </legend>
   ) : (
     <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-navy">
       {label}
-      {required && <span className="text-red-600"> *</span>}
+      {required && (
+        <span className="ml-1 whitespace-nowrap">
+          <span aria-hidden="true" className="text-red-600">*</span>
+          <span className="ml-1 text-xs font-medium text-red-600">wajib</span>
+        </span>
+      )}
     </label>
   );
   const controls = applyFieldProps(children, fieldProps);
