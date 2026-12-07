@@ -10,6 +10,7 @@ import { useFetch, DEMO, bukaLampiran, unduhBerkas } from "../lib/api";
 import ServiceIcon from "../components/ServiceIcon";
 import Reveal from "../components/Reveal";
 import { Skeleton, DaftarBarisSkeleton } from "../components/Skeleton";
+import LayananLainnya from "../components/LayananLainnya";
 
 const KOSONG = <span className="text-slate-500">Belum tercatat</span>;
 const ukuran = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
@@ -261,6 +262,8 @@ export default function AsetSekolah() {
           </p>
         )}
       </div>
+      <LayananLainnya slug="aset" />
     </div>
   );
 }
+

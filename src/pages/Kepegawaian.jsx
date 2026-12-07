@@ -4,6 +4,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { GURU, TENDIK } from "../data/pegawai";
 import { useFetch, DEMO } from "../lib/api";
 import { DaftarBarisSkeleton } from "../components/Skeleton";
+import LayananLainnya from "../components/LayananLainnya";
 
 export default function Kepegawaian() {
   const { data, loading, error } = useFetch("/pegawai");
@@ -94,6 +95,7 @@ export default function Kepegawaian() {
         </table>
       </div>
       <p className="mt-3 text-xs text-slate-500">Sumber: daftar nama dari Tata Usaha SMA Negeri 104 Jakarta.</p>
+    <LayananLainnya slug="aset" />
     </div>
   );
 }

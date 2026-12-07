@@ -7,6 +7,7 @@ import { useApp } from "../context/AppState";
 import ServiceIcon from "../components/ServiceIcon";
 import Reveal from "../components/Reveal";
 import { Skeleton } from "../components/Skeleton";
+import LayananLainnya from "../components/LayananLainnya";
 
 const NILAI = { baik: "Baik", perhatian: "Perlu perhatian", perbaikan: "Perlu perbaikan" };
 const WARNA = {
@@ -330,6 +331,7 @@ export default function FasilitasSekolah() {
       ))}
 
       {buka && <RiwayatLokasi lokasi={buka} onClose={() => setBuka(null)} />}
+    <LayananLainnya slug="aset" />
     </div>
   );
 }
